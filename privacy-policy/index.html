@@ -122,7 +122,7 @@
   <!-- ==================== ENGLISH ==================== -->
   <div id="lang-en" class="lang-section active">
 
-    <p><strong>Last updated:</strong> December 12, 2026</p>
+    <p><strong>Last updated:</strong> December 14, 2026</p>
     <p>MyDailyMemory ("we", "our", "the app") is a personal memory journal application. We are committed to protecting your privacy and being transparent about the data we collect.</p>
 
     <h2>1. Data We Collect</h2>
@@ -135,7 +135,7 @@
       <tr><td>Memory metadata &amp; albums</td><td>Title, description, mood, labels, favorite status, custom local albums</td><td>Organize, search, and enrich your memories</td></tr>
       <tr><td>Email address</td><td>Only if you create an account</td><td>Authentication and account recovery</td></tr>
       <tr><td>Display name</td><td>Only if you sign in with Google</td><td>Show your name in the app</td></tr>
-      <tr><td>Feedback</td><td>Messages you submit via the feedback feature</td><td>Improve the app</td></tr>
+      <tr><td>Feedback</td><td>Messages (and optional screenshots/clips) you submit via the feedback feature, together with generic device info (brand, hardware model, OS version, app version)</td><td>Improve the app and troubleshoot device-specific bugs</td></tr>
     </table>
 
     <h3>1.2 Data generated automatically</h3>
@@ -145,13 +145,14 @@
       <tr><td>In-game progress</td><td>Coins, achievements, shop purchases, daily challenges</td></tr>
       <tr><td>Memory save timestamps</td><td>Adapt smart notification timing to your habits</td></tr>
       <tr><td>App-usage metadata (<code>users/{uid}</code>)</td><td>Non-PII technical state (last open date, open-days count, app version, OS platform, onboarding step, E2E enabled flag, notification mode) used for sync reliability and troubleshooting</td></tr>
-      <tr><td>Technical diagnostic &amp; crash logs</td><td>Crash stack traces, startup watchdog reports, and redacted technical breadcrumbs sent to Firebase Crashlytics and Firestore (<code>diagnostic_logs</code>) in release builds to diagnose and fix crashes (never includes diary content, photos, passphrases, or tokens)</td></tr>
+      <tr><td>Technical diagnostic &amp; crash logs</td><td>Crash stack traces, startup watchdog reports, generic device info (brand, hardware model, OS version), and redacted technical breadcrumbs sent to Firebase Crashlytics and Firestore (<code>diagnostic_logs</code>) in release builds to diagnose and fix crashes (never includes unique device IDs, diary content, photos, passphrases, or tokens)</td></tr>
     </table>
 
     <h3>1.3 Data we do NOT collect</h3>
     <div class="highlight">
       <ul>
         <li>We do <strong>not</strong> collect your location</li>
+        <li>We do <strong>not</strong> collect unique hardware or device identifiers (such as IMEI, ANDROID_ID, serial number, MAC address, or user-assigned device names)</li>
         <li>We do <strong>not</strong> access, read, or store biometric data (fingerprint/face lock is handled entirely by the operating system)</li>
         <li>We do <strong>not</strong> use advertising, behavioral analytics, or cross-app tracking SDKs</li>
         <li>We do <strong>not</strong> sell your data to third parties</li>
@@ -241,7 +242,7 @@
       <li><strong>With encryption enabled:</strong> Even the developer cannot read your sensitive data. Google stores only ciphertext, which is meaningless without your passphrase.</li>
       <li><strong>Without encryption:</strong> The developer can access your data on Firebase if needed (e.g., for account recovery, support requests, or policy enforcement).</li>
     </ul>
-    <p><strong>Feedback:</strong> Feedback messages include your user ID and email address so the developer can follow up with you if needed. When you delete your account, all feedback is anonymized (user ID and email are removed).</p>
+    <p><strong>Feedback:</strong> Feedback messages include your user ID, email address (if signed in), app version, and generic device info (brand, hardware model, OS version — no unique device IDs) so the developer can troubleshoot and follow up with you if needed. When you delete your account, all feedback is anonymized (user ID and email are removed).</p>
 
     <h2>5. Data Retention</h2>
     <table>
@@ -341,7 +342,7 @@
   <!-- ==================== ITALIANO ==================== -->
   <div id="lang-it" class="lang-section">
 
-    <p><strong>Ultimo aggiornamento:</strong> 12 dicembre 2026</p>
+    <p><strong>Ultimo aggiornamento:</strong> 14 dicembre 2026</p>
     <p>MyDailyMemory ("noi", "l'app") &egrave; un'applicazione di diario visivo personale. Ci impegniamo a proteggere la tua privacy e ad essere trasparenti sui dati che raccogliamo.</p>
 
     <h2>1. Dati che raccogliamo</h2>
@@ -354,7 +355,7 @@
       <tr><td>Metadati dei ricordi e album</td><td>Titolo, descrizione, umore, etichette, stato preferito, album locali</td><td>Organizzare, cercare e arricchire i tuoi ricordi</td></tr>
       <tr><td>Indirizzo email</td><td>Solo se crei un account</td><td>Autenticazione e recupero account</td></tr>
       <tr><td>Nome visualizzato</td><td>Solo se accedi con Google</td><td>Mostrare il tuo nome nell'app</td></tr>
-      <tr><td>Feedback</td><td>Messaggi inviati tramite la funzione feedback</td><td>Migliorare l'app</td></tr>
+      <tr><td>Feedback</td><td>Messaggi (ed eventuali allegati) inviati tramite la funzione feedback, insieme a dati generici del dispositivo (marca, modello hardware, versione OS, versione app)</td><td>Migliorare l'app e risolvere bug specifici per dispositivo</td></tr>
     </table>
 
     <h3>1.2 Dati generati automaticamente</h3>
@@ -364,13 +365,14 @@
       <tr><td>Progressi di gioco</td><td>Monete, traguardi, acquisti nel negozio, sfide giornaliere</td></tr>
       <tr><td>Timestamp dei salvataggi</td><td>Adattare il timing delle notifiche smart alle tue abitudini</td></tr>
       <tr><td>Metadati tecnici d'uso (<code>users/{uid}</code>)</td><td>Stato tecnico privo di PII (ultima data di apertura, conteggio giorni di apertura, versione app, piattaforma OS, stato onboarding, stato E2E, modalit&agrave; notifiche) usato per affidabilit&agrave; del sync e diagnostica</td></tr>
-      <tr><td>Log diagnostici e crash tecnici</td><td>Stack trace, report del watchdog di avvio e breadcrumb tecnici redatti inviati a Firebase Crashlytics e Firestore (<code>diagnostic_logs</code>) nelle build release per correggere i bug (non include mai contenuti del diario, foto, passphrase o token)</td></tr>
+      <tr><td>Log diagnostici e crash tecnici</td><td>Stack trace, report del watchdog di avvio, dati generici del dispositivo (marca, modello hardware, versione OS) e breadcrumb tecnici redatti inviati a Firebase Crashlytics e Firestore (<code>diagnostic_logs</code>) nelle build release per correggere i bug (non include mai identificativi univoci del dispositivo, contenuti del diario, foto, passphrase o token)</td></tr>
     </table>
 
     <h3>1.3 Dati che NON raccogliamo</h3>
     <div class="highlight">
       <ul>
         <li><strong>Non</strong> raccogliamo la tua posizione</li>
+        <li><strong>Non</strong> raccogliamo identificativi univoci del dispositivo o dell'hardware (come IMEI, ANDROID_ID, numero di serie, indirizzo MAC o nome personalizzato del telefono)</li>
         <li><strong>Non</strong> accediamo, leggiamo n&eacute; memorizziamo dati biometrici (il blocco con impronta/volto &egrave; gestito interamente dal sistema operativo)</li>
         <li><strong>Non</strong> utilizziamo SDK pubblicitari, di analytics comportamentale o di tracciamento cross-app</li>
         <li><strong>Non</strong> vendiamo i tuoi dati a terze parti</li>
@@ -460,7 +462,7 @@
       <li><strong>Con crittografia abilitata:</strong> Nemmeno lo sviluppatore può leggere i tuoi dati sensibili. Google archivia solo testo cifrato, che è privo di significato senza la tua password di backup.</li>
       <li><strong>Senza crittografia:</strong> Lo sviluppatore può accedere ai tuoi dati su Firebase se necessario (ad es. per il recupero account, richieste di supporto o applicazione delle politiche).</li>
     </ul>
-    <p><strong>Feedback:</strong> I messaggi di feedback includono il tuo ID utente e indirizzo email così che lo sviluppatore possa ricontattarti se necessario. Quando elimini il tuo account, tutti i feedback vengono anonimizzati (ID utente e email vengono rimossi).</p>
+    <p><strong>Feedback:</strong> I messaggi di feedback includono il tuo ID utente, indirizzo email (se connesso), versione dell'app e dati generici del dispositivo (marca, modello hardware, versione OS &mdash; nessun identificativo univoco) così che lo sviluppatore possa diagnosticare il problema e ricontattarti se necessario. Quando elimini il tuo account, tutti i feedback vengono anonimizzati (ID utente e email vengono rimossi).</p>
 
     <h2>5. Conservazione dei dati</h2>
     <table>
