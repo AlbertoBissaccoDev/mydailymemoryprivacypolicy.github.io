@@ -9,6 +9,7 @@
       --bg: #FDFBF7;
       --text: #3E2723;
       --accent: #F5A076;
+      --accent-dark: #D97757;
       --card: #FFFFFF;
       --muted: #8D6E63;
       --border: #E0D5CC;
@@ -28,7 +29,7 @@
       text-align: center;
     }
     .header h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
-    .header p { font-size: 14px; opacity: 0.9; }
+    .header p { font-size: 14px; opacity: 0.92; }
     .lang-switch {
       display: flex;
       justify-content: center;
@@ -37,7 +38,7 @@
     }
     .lang-switch button {
       background: rgba(255,255,255,0.2);
-      border: 1px solid rgba(255,255,255,0.4);
+      border: 1px solid rgba(255,255,255,0.45);
       color: white;
       padding: 6px 18px;
       border-radius: 20px;
@@ -50,13 +51,13 @@
       background: rgba(255,255,255,0.4);
     }
     .content {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
       padding: 32px 24px 64px;
     }
     h2 {
       font-size: 20px;
-      color: var(--accent);
+      color: var(--accent-dark);
       margin-top: 32px;
       margin-bottom: 12px;
       padding-bottom: 6px;
@@ -70,6 +71,13 @@
     p, li { font-size: 15px; color: var(--text); margin-bottom: 8px; }
     ul { padding-left: 20px; margin-bottom: 12px; }
     li { margin-bottom: 4px; }
+    a { color: var(--accent-dark); }
+    code {
+      background: rgba(62, 39, 35, 0.06);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
     .highlight {
       background: var(--card);
       border: 1px solid var(--border);
@@ -77,7 +85,7 @@
       padding: 16px 20px;
       margin: 16px 0;
     }
-    .highlight strong { color: var(--accent); }
+    .highlight strong { color: var(--accent-dark); }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -87,6 +95,7 @@
     th, td {
       padding: 10px 12px;
       text-align: left;
+      vertical-align: top;
       border-bottom: 1px solid var(--border);
     }
     th { background: var(--card); font-weight: 600; }
@@ -103,6 +112,8 @@
     @media (max-width: 600px) {
       .header h1 { font-size: 22px; }
       .content { padding: 24px 16px 48px; }
+      table { font-size: 13px; }
+      th, td { padding: 8px 6px; }
     }
   </style>
 </head>
@@ -110,7 +121,7 @@
 
 <div class="header">
   <h1>MyDailyMemory</h1>
-  <p>Privacy Policy</p>
+  <p id="header-sub">Privacy Policy</p>
   <div class="lang-switch">
     <button id="btn-en" class="active" onclick="switchLang('en')">English</button>
     <button id="btn-it" onclick="switchLang('it')">Italiano</button>
@@ -122,447 +133,389 @@
   <!-- ==================== ENGLISH ==================== -->
   <div id="lang-en" class="lang-section active">
 
-    <p><strong>Last updated:</strong> December 14, 2026</p>
-    <p>MyDailyMemory ("we", "our", "the app") is a personal memory journal application. We are committed to protecting your privacy and being transparent about the data we collect.</p>
+    <p><strong>Last updated:</strong> December 25, 2026</p>
+    <p>MyDailyMemory ("we", "our", "the app") is a personal photo journal application developed and operated by <strong>Alberto Bissacco</strong> (independent developer, based in Italy). This Privacy Policy explains what personal data we process, why we process it, how end-to-end encryption protects your memories, which technical service providers we rely on, and how you can exercise your privacy rights.</p>
 
     <h2>1. Data We Collect</h2>
 
     <h3>1.1 Data you provide</h3>
     <table>
       <tr><th>Data type</th><th>Details</th><th>Purpose</th></tr>
-      <tr><td>Photos</td><td>Taken with camera or selected from gallery</td><td>Store your daily memories</td></tr>
-      <tr><td>Voice notes &amp; ambient audio</td><td>Optional short audio clips (up to 30s) recorded via microphone</td><td>Enrich your memories with voice or ambient sound</td></tr>
-      <tr><td>Memory metadata &amp; albums</td><td>Title, description, mood, labels, favorite status, custom local albums</td><td>Organize, search, and enrich your memories</td></tr>
-      <tr><td>Email address</td><td>Only if you create an account</td><td>Authentication and account recovery</td></tr>
-      <tr><td>Display name</td><td>Only if you sign in with Google</td><td>Show your name in the app</td></tr>
-      <tr><td>Feedback</td><td>Messages (and optional screenshots/clips) you submit via the feedback feature, together with generic device info (brand, hardware model, OS version, app version)</td><td>Improve the app and troubleshoot device-specific bugs</td></tr>
+      <tr><td>Photos</td><td>Photos taken with your camera, selected from your gallery, or shared to the app</td><td>Store your daily memories, create local video recaps, and optionally back them up encrypted</td></tr>
+      <tr><td>Voice notes &amp; speech dictation</td><td>Optional short audio clips (up to 30 seconds, <code>.m4a</code>) recorded via microphone; optional voice-to-text dictation processed strictly on-device</td><td>Attach voice/ambient sound to memories or dictate text notes without sending audio to external AI services</td></tr>
+      <tr><td>Memory metadata</td><td>Titles, descriptions, moods, stickers/labels, custom labels &amp; moods, favorite status, frame choices</td><td>Organize, search, filter, and personalize your journal</td></tr>
+      <tr><td>Custom albums &amp; personal To-Do list</td><td>Album names/selections and personal tasks you create inside the app</td><td>Organize memories into collections and track personal tasks across devices</td></tr>
+      <tr><td>Time Capsules</td><td>Title, message, creation date, scheduled unlock date, opened state, optional linked memory ID</td><td>Seal personal messages to unlock on a future date</td></tr>
+      <tr><td>Birthday (day &amp; month only)</td><td>Only your birth day and month are stored (the birth year is used locally only to verify minimum age and is never stored)</td><td>Unlock birthday celebration and in-app birthday achievements</td></tr>
+      <tr><td>Virtual pet companion profiles</td><td>Custom companion names you choose, friendship XP, interactions, unlocked/equipped accessories and bowl styles</td><td>Personalize and sync your virtual journal companions</td></tr>
+      <tr><td>Account credentials &amp; profile</td><td>Email address (if you register with email/password or Google Sign-In); display name and profile photo URL (only if you sign in with Google)</td><td>Authentication, account recovery, and syncing your journal across devices</td></tr>
+      <tr><td>Feedback &amp; optional attachments</td><td>Category, message text, optional screenshots or short clips (stored <strong>unencrypted</strong> for troubleshooting), your Firebase UID, email (if signed in), app version, and generic device info (brand, hardware model, OS version)</td><td>Diagnose bugs, improve the app, and follow up on support requests</td></tr>
     </table>
 
-    <h3>1.2 Data generated automatically</h3>
+    <h3>1.2 Data generated automatically (after onboarding)</h3>
+    <p>No remote telemetry, crash reporting, or anonymous cloud session is started until you complete the first-launch onboarding screen.</p>
     <table>
       <tr><th>Data type</th><th>Purpose</th></tr>
-      <tr><td>Notification preferences</td><td>Schedule daily reminders at your preferred time</td></tr>
-      <tr><td>In-game progress</td><td>Coins, achievements, shop purchases, daily challenges</td></tr>
-      <tr><td>Memory save timestamps</td><td>Adapt smart notification timing to your habits</td></tr>
-      <tr><td>App-usage metadata (<code>users/{uid}</code>)</td><td>Non-PII technical state (last open date, open-days count, app version, OS platform, onboarding step, E2E enabled flag, notification mode) used for sync reliability and troubleshooting</td></tr>
-      <tr><td>Technical diagnostic &amp; crash logs</td><td>Crash stack traces, startup watchdog reports, generic device info (brand, hardware model, OS version), and redacted technical breadcrumbs sent to Firebase Crashlytics and Firestore (<code>diagnostic_logs</code>) in release builds to diagnose and fix crashes (never includes unique device IDs, diary content, photos, passphrases, or tokens)</td></tr>
+      <tr><td>Notification preferences &amp; local save timestamps</td><td>Schedule daily reminders, urgent countdowns, throwback alerts, and Time Capsule unlock alerts (save-time history stays local to adapt smart reminders)</td></tr>
+      <tr><td>In-app progress &amp; preferences</td><td>Virtual coins, coin transaction history, streaks, achievements, shop items, daily challenges, seasonal event progress, promo code redemptions (<code>promo_codes/{code}.usedBy</code>), language, auto-import settings</td></tr>
+      <tr><td>App-usage technical metadata (<code>users/{uid}</code>)</td><td>Non-PII technical state (last open date, open-days count, app version, OS platform, anonymous flag, onboarding step, E2E enabled flag, notification mode/time) for sync reliability and troubleshooting</td></tr>
+      <tr><td>Technical diagnostic &amp; crash logs</td><td>Crash stack traces, startup watchdog reports, generic device info (brand, hardware model, OS version), and redacted technical breadcrumbs sent in release builds to Firebase Crashlytics and Firestore (<code>diagnostic_logs</code>) to fix bugs (emails, JWTs, bearer tokens, and query tokens are redacted; never includes diary content, photos, voice notes, or passphrases)</td></tr>
+      <tr><td>Feedback rate-limit ledger</td><td>Technical record in Supabase PostgreSQL (<code>public.feedback_submissions</code>: Firebase UID, anonymous flag, feedback ID, attachment count/bytes, timestamp) to prevent spam and abuse</td></tr>
     </table>
 
     <h3>1.3 Data we do NOT collect</h3>
     <div class="highlight">
       <ul>
-        <li>We do <strong>not</strong> collect your location</li>
-        <li>We do <strong>not</strong> collect unique hardware or device identifiers (such as IMEI, ANDROID_ID, serial number, MAC address, or user-assigned device names)</li>
-        <li>We do <strong>not</strong> access, read, or store biometric data (fingerprint/face lock is handled entirely by the operating system)</li>
+        <li>We do <strong>not</strong> collect your GPS or precise location (EXIF metadata including GPS is stripped from photos before cloud upload, and optional Auto-Import queries the gallery with <code>mediaLocation: false</code>)</li>
+        <li>We do <strong>not</strong> collect unique hardware or device identifiers (such as IMEI, ANDROID_ID, serial number, MAC address, IDFA, AD_ID, or user-assigned device names)</li>
+        <li>We do <strong>not</strong> access, read, or store biometric templates (fingerprint, Face ID, or device PIN lock is handled entirely by the operating system)</li>
+        <li>We do <strong>not</strong> send your photos, text, or voice to third-party cloud AI or LLM services (voice dictation uses strictly on-device OS speech recognition; 2.5D video recap cutout runs on-device via Google ML Kit)</li>
         <li>We do <strong>not</strong> use advertising, behavioral analytics, or cross-app tracking SDKs</li>
-        <li>We do <strong>not</strong> sell your data to third parties</li>
+        <li>We do <strong>not</strong> sell or share your personal data for advertising</li>
       </ul>
     </div>
 
     <h3>1.4 Advertising &amp; In-App Purchases</h3>
-    <p>The current version of MyDailyMemory does <strong>not</strong> display ads and does <strong>not</strong> bundle any advertising SDK (Google AdMob) or in-app billing SDK. No Advertising ID (IDFA / AD_ID) is collected.</p>
+    <p>MyDailyMemory displays <strong>zero advertisements</strong> and bundles <strong>no</strong> advertising SDK (no Google AdMob, no Advertising ID / IDFA / AD_ID) and <strong>no</strong> real-money in-app billing SDK. Optional Premium features are unlocked permanently for free through in-app engagement milestones or promo codes.</p>
+
+    <h3>1.5 Mandatory vs. Optional Data (GDPR Art. 13(2)(e))</h3>
+    <p>Providing personal data is voluntary. Creating an account is optional — you can use the app in Guest mode. Without a registered account, cloud recovery on a new device is not available. Without setting an E2E backup passphrase, cloud backup of photos, voice notes, and Time Capsules is disabled (they stay strictly on your device). Permissions such as Camera, Microphone, Photo Library, Biometrics, and Notifications are optional; denying them only limits the related feature.</p>
 
     <h2>2. How Your Data Is Protected (Optional E2E Encryption)</h2>
-    <p>MyDailyMemory <strong>offers optional end-to-end encryption with a user-chosen backup password</strong>. This is your choice:</p>
+    <p>MyDailyMemory offers <strong>optional zero-knowledge end-to-end (E2E) encryption</strong> protected by a personal backup passphrase that only you know:</p>
     <ul>
-      <li><strong>If you enable encryption:</strong> Your data is encrypted on your device before reaching our servers. The developer cannot read it—zero-knowledge storage.</li>
-      <li><strong>If you skip encryption:</strong> Your data is stored in plain text on Firebase. The developer can read it if needed (e.g., for support or account recovery).</li>
+      <li><strong>If you enable E2E encryption:</strong> Your sensitive content is encrypted on your device before leaving your phone. Neither the developer nor our cloud providers can read it.</li>
+      <li><strong>If you skip E2E encryption:</strong> Cloud backup of photos, voice notes, and Time Capsules is <strong>blocked</strong> (those stay local-only on your device). However, synced text metadata on Firestore (memory titles, descriptions, moods, labels, albums, to-do list, day/month birthday) is stored in plain text and is technically readable by the developer if needed for support or maintenance.</li>
     </ul>
 
-    <h3>2.1 Encryption details</h3>
+    <h3>2.1 Cryptographic details</h3>
     <ul>
-      <li><strong>Algorithm:</strong> AES-256-GCM with a 128-bit authentication tag (authenticated encryption — protects both confidentiality and integrity). Older records may still be readable via legacy AES-256-CBC for backwards compatibility; new data is always written with GCM.</li>
-      <li><strong>Key derivation:</strong> PBKDF2-HMAC-SHA256 with 100,000 iterations and a per-user 256-bit random salt (resists brute-force attacks)</li>
-      <li><strong>What is encrypted:</strong> Photo bytes, voice note audio bytes, memory titles, descriptions, mood (primary and per extra photo), labels/stickers, frame choice, birthday</li>
-      <li><strong>What is NOT encrypted:</strong> The memory ID and creation date, the favorite flag, in-game progress (coins, achievements, shop items), notification preferences. Storage URLs for photos and voice notes are stored in plain text, but the underlying bytes are encrypted, so the URL alone cannot leak content.</li>
-      <li><strong>Key location &amp; auto-relock:</strong> Derived from your passphrase on your device and cached only in the platform secure store (Android Keystore / iOS Keychain). It never leaves your phone or is uploaded to any server. When the app is sent to the background beyond the configured inactivity delay, the in-memory key is automatically cleared from RAM and reloaded only upon returning (and passing biometric/device verification when Diary Lock is enabled).</li>
+      <li><strong>Algorithm:</strong> <strong>AES-256-GCM</strong> with a 128-bit authentication tag (authenticated encryption protecting both confidentiality and integrity). Legacy records encrypted with AES-256-CBC remain readable for backwards compatibility; all new writes use AES-256-GCM.</li>
+      <li><strong>Key derivation:</strong> <strong>PBKDF2-HMAC-SHA256 with 600,000 iterations</strong> (OWASP recommendation) and a per-user 256-bit random salt. Legacy v1 accounts created before the upgrade remain supported at 100,000 iterations until the user rotates their passphrase.</li>
+      <li><strong>What IS encrypted (when E2E is unlocked):</strong> Photo bytes, voice note audio bytes, memory titles, descriptions, moods, labels/stickers, frame choices (for both primary and extra photos), custom albums, personal to-do list, custom labels &amp; moods catalog, Time Capsule titles &amp; messages, and birthday (day/month).</li>
+      <li><strong>What is NOT encrypted on cloud servers:</strong> Memory ID and calendar date, favorite flag, storage path references (<code>sb://...</code> — the underlying bytes are encrypted, so the reference alone reveals nothing), Time Capsule creation/unlock dates and opened flag, virtual pet companion profiles (including custom pet names), in-app game progress (coins, streak, achievements, shop items, challenges, seasonal events), notification/auto-import/app preferences, <code>users/{uid}</code> technical metadata, and feedback submissions/attachments.</li>
+      <li><strong>Local device storage &amp; Home Screen Widget:</strong> When E2E is unlocked, local memory metadata in <code>SharedPreferences</code> is stored encrypted (<code>enc:</code> prefix). Local photo/audio files, local albums/to-do/capsules, and Android Home Screen Widget preview data rely on your operating system's storage encryption. If you pin the Android Home Screen Widget, enabling <em>Privacy Mode</em> hides photos and titles on the widget (note that enabling Biometric Lock alone without Privacy Mode does not hide an already-pinned widget).</li>
+      <li><strong>Key location &amp; auto-relock:</strong> Your key is derived locally and cached only in hardware-backed platform secure storage (Android Keystore / iOS Keychain), never uploaded to any server, and wiped on sign-out. When the app stays in the background beyond your configured inactivity timeout, the in-memory key is automatically cleared from RAM.</li>
     </ul>
 
-    <h3>2.2 How it works (if you enable it)</h3>
+    <h3>2.2 Passphrase Warning</h3>
     <div class="highlight">
-      <p><strong>On first login:</strong> You can optionally set a backup password. If you do, the app derives an encryption key from it using PBKDF2. All sensitive data is then encrypted with this key before being sent to the cloud.</p>
-      <p><strong>On new device:</strong> You enter the same backup password, the key is re-derived, and all encrypted data becomes readable only to you.</p>
-      <p><strong>⚠️ If you forget your password:</strong> Your cloud data cannot be recovered—no one, not even us, has the ability to decrypt it. You will have lost access to all encrypted memories permanently. <strong>Write down your password somewhere safe.</strong></p>
-      <p><strong>If you choose NOT to enable encryption:</strong> You can skip this step and continue using the app. Your data will be stored in plain text and accessible to the developer for support purposes.</p>
+      <p><strong>⚠️ If you forget your backup passphrase:</strong> Encrypted cloud data cannot be recovered by anyone, including the developer. You can rotate your passphrase anytime from an already-unlocked device, which re-encrypts your memories, media, albums, to-dos, labels, birthday, and Time Capsules. <strong>Keep your passphrase written down in a safe place.</strong></p>
     </div>
 
-    <h2>3. Cloud Sync &amp; Third-Party Services</h2>
-    <p>If you create an account (email/password or Google Sign-In), the following data is synced to the cloud. <strong>Photo and voice note files</strong> are stored in <strong>Supabase Storage</strong> (private bucket, see Section 3 services list below); only a storage reference (URL) is kept in <strong>Google Firebase / Firestore</strong>, never the raw media bytes themselves. All other memory metadata is stored in Firestore.</p>
-
-    <h3>3.1 If you enabled encryption (with backup password):</h3>
+    <h2>3. Cloud Sync, Guest Mode &amp; Sub-Processors</h2>
+    <p>Once you complete onboarding, the app creates a session so your journal works seamlessly and can optionally be upgraded to a registered account:</p>
     <ul>
-      <li><strong>Photo &amp; voice note files (encrypted):</strong> Stored in Supabase Storage as AES-256-GCM encrypted blobs — Supabase never sees a decryptable image or audio clip</li>
-      <li><strong>Memory metadata (encrypted):</strong> Titles, descriptions, mood, labels — stored in Firestore as encrypted text</li>
-      <li><strong>Birthday (encrypted):</strong> Stored only as an encrypted blob in Firestore</li>
-      <li><strong>In-game progress (NOT encrypted):</strong> Coins, achievements, shop state, daily challenge progress</li>
-      <li>Notification preferences</li>
+      <li><strong>Registered account (Email/Password or Google Sign-In):</strong> Structured metadata and preferences sync to <strong>Cloud Firestore</strong>; E2E-encrypted photos and voice notes (when both Premium and E2E encryption are active) back up to a private <strong>Supabase Storage</strong> bucket.</li>
+      <li><strong>Guest mode:</strong> After you accept onboarding and choose Guest mode, an anonymous Firebase session with a random UID is created. Text metadata and in-app progress sync to Firestore under that anonymous UID (encrypted if you set a backup passphrase, plain text otherwise). Photos, voice notes, and Time Capsules are never uploaded without E2E encryption (and cloud media backup also requires Premium). Guest data cannot be recovered on another device unless you later link an email or Google account.</li>
     </ul>
-    <p><strong>What Firebase / Supabase see:</strong> Only gibberish for sensitive data. The encrypted content is meaningless to Google, Firebase admins, Supabase, or anyone without your passphrase.</p>
 
-    <h3>3.2 If you did NOT enable encryption (skipped the password setup):</h3>
-    <ul>
-      <li><strong>Photo &amp; voice note files (local-only):</strong> Photos and voice notes are <strong>never</strong> uploaded unencrypted to Supabase Storage — cloud media backup is blocked until E2E encryption is enabled</li>
-      <li><strong>Memory metadata (plain text):</strong> Titles, descriptions, mood, labels — readable on Firestore</li>
-      <li><strong>Birthday (plain text):</strong> Readable on Firestore</li>
-      <li><strong>In-game progress (not encrypted):</strong> Coins, achievements, shop state, daily challenge progress</li>
-      <li>Notification preferences</li>
-    </ul>
-    <p><strong>What Firebase / Supabase see:</strong> Text metadata on Firestore is readable without E2E; photos remain strictly on your device and are not sent to Supabase.</p>
-    <p>Third-party services used:</p>
-    <ul>
-      <li><strong>Firebase Authentication</strong> (Google LLC, USA) &mdash; account management</li>
-      <li><strong>Cloud Firestore</strong> (Google LLC, USA) &mdash; structured metadata, lightweight app-usage metadata (<code>users/{uid}</code>), settings, feedback, and write-only technical crash logs (<code>diagnostic_logs</code>)</li>
-      <li><strong>Firebase Crashlytics</strong> (Google LLC, USA) &mdash; technical crash reports, stack traces, and redacted non-personal diagnostic breadcrumbs (never includes memory titles, descriptions, photos, passphrases, or tokens) used solely to diagnose and fix app bugs</li>
-      <li><strong>Supabase Storage</strong> (Supabase Inc., USA) &mdash; photo file hosting in a <strong>private</strong> bucket. Uploads are gated by Firebase Auth via Supabase's third-party-auth integration: each user can only read/write/delete objects under their own folder (<code>users/{your-firebase-uid}/</code>) thanks to Row-Level Security policies. Photos are end-to-end encrypted on your device <strong>before</strong> upload (the cipher bytes are uploaded as <code>application/octet-stream</code>; Supabase never sees a decryptable photo). EXIF metadata (GPS, camera serial) is stripped from each photo before encryption. Photos are accessed only via short-lived signed URLs (1 hour TTL) — no permanent public link exists. Supabase's privacy policy: <a href="https://supabase.com/privacy" target="_blank">https://supabase.com/privacy</a>. Trans-Atlantic transfers are governed by Standard Contractual Clauses (SCCs).</li>
-      <li><strong>Google Sign-In</strong> (Google LLC, USA) &mdash; optional sign-in method</li>
-    </ul>
-    <p>Google's privacy policy applies to Firebase and Google Sign-In: <a href="https://policies.google.com/privacy" target="_blank">https://policies.google.com/privacy</a></p>
-
-    <h3>3.3 International data transfers (EU users)</h3>
-    <p>Firebase is operated by Google LLC, based in the United States. Your data may be transferred to and stored on servers located outside the European Economic Area (EEA). These transfers are governed by <strong>Standard Contractual Clauses (SCCs)</strong> as approved by the European Commission. If you enable E2E encryption, your data is encrypted before transfer, so Google cannot access its contents regardless of server location.</p>
-    <p>For more information on Google's data transfer mechanisms, see: <a href="https://policies.google.com/privacy" target="_blank">https://policies.google.com/privacy</a></p>
-
-    <h3>Guest mode</h3>
-    <p>You can use the app without creating an account. In guest mode, an anonymous Firebase session is created with a random identifier. Your data (memories, photos, settings) is synced to Firebase under this anonymous identifier. You are offered the option to set a backup password to encrypt your data, even in guest mode. If you do not create an account, your data cannot be recovered on a different device.</p>
-
-    <h3>3.4 Legal basis for processing (GDPR Article 6)</h3>
+    <h3>3.1 Third-party technical service providers (Sub-processors)</h3>
     <table>
-      <tr><th>Processing activity</th><th>Legal basis</th></tr>
-      <tr><td>Account creation and authentication</td><td>Contract performance (necessary to provide the service)</td></tr>
-      <tr><td>Cloud sync of memories, photos, settings</td><td>Consent (you choose to create an account and sync)</td></tr>
-      <tr><td>Feedback collection (with userId/email)</td><td>Legitimate interest (to improve the app and respond to users)</td></tr>
-      <tr><td>Anonymization of feedback on account deletion</td><td>Legal obligation (GDPR right to erasure)</td></tr>
-      <tr><td>In-game progress storage</td><td>Contract performance (core app functionality)</td></tr>
+      <tr><th>Provider</th><th>Services used</th><th>Hosting region &amp; safeguards</th></tr>
+      <tr><td><strong>Google LLC</strong> (USA)</td><td><strong>Firebase Authentication</strong>, <strong>Google Sign-In</strong>, <strong>Cloud Firestore</strong> (metadata, settings, feedback, write-only <code>diagnostic_logs</code>), <strong>Firebase Crashlytics</strong> (redacted crash reports)</td><td>Primary Cloud Firestore database hosted in the <strong>European Union (<code>eur3</code> multi-region)</strong>. Authentication, Google Sign-In, and Crashlytics may be processed globally/USA under the <strong>EU-US Data Privacy Framework (DPF)</strong> and <strong>Standard Contractual Clauses (SCCs)</strong>. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></td></tr>
+      <tr><td><strong>Google ML Kit</strong> (Google LLC)</td><td><strong>Subject Segmentation</strong> (Android only) for the optional 2.5D depth-parallax effect in Video Recaps</td><td>Photo processing runs <strong>100% on-device</strong> via Google Play Services; your images are never uploaded. Google Play Services may collect aggregated API performance/diagnostic metrics per <a href="https://developers.google.com/ml-kit/terms" target="_blank" rel="noopener">Google ML Kit Terms</a>.</td></tr>
+      <tr><td><strong>Supabase Inc.</strong> (USA)</td><td><strong>Supabase Storage</strong> (private bucket <code>memories</code> for E2E-encrypted photo/voice blobs gated by Firebase JWT + Row-Level Security; private bucket <code>feedback-attachments</code> for optional unencrypted feedback screenshots/clips), <strong>Edge Functions</strong> (<code>sync-firebase-role</code>, <code>submit-feedback</code>, <code>delete-user-data</code>), <strong>PostgreSQL</strong> (<code>public.feedback_submissions</code> rate-limit ledger)</td><td>Primary PostgreSQL database and Storage buckets hosted in the <strong>European Union (<code>eu-west-1</code>, Ireland)</strong>. Edge Functions execute on Supabase's global edge network; international transfers are governed by <strong>SCCs</strong>. Media in <code>memories</code> is accessed only via authenticated RLS calls or 1-hour signed URLs. <a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase Privacy Policy</a></td></tr>
+      <tr><td><strong>Resend Inc.</strong> (USA)</td><td>Transactional email delivery (<code>api.resend.com</code>) triggered exclusively when you submit in-app feedback, to notify the developer</td><td>Processes feedback text, user email (if signed in), Firebase UID, generic device info, and 7-day signed URLs to any optional feedback attachments. International transfers governed by <strong>SCCs</strong>. <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener">Resend Privacy Policy</a></td></tr>
+    </table>
+
+    <h3>3.2 Optional Background Auto-Import</h3>
+    <p>If you explicitly enable <em>Automatic Photo Import</em> in Settings and grant Photo Library permission, a local background task (Android <code>WorkManager</code> / iOS <code>BGTaskScheduler</code>) counts how many photos you took today on your device so your evening reminder can offer them. This scan runs <strong>100% on-device</strong> with location metadata disabled (<code>mediaLocation: false</code>): no photo is ever uploaded unless you save a memory with E2E encryption and Premium active.</p>
+
+    <h3>3.3 Legal bases for processing (GDPR Article 6)</h3>
+    <table>
+      <tr><th>Processing activity</th><th>Legal basis (GDPR)</th></tr>
+      <tr><td>Account creation, authentication, Guest anonymous session, and core journal functionality (memories, voice notes, albums, to-dos, Time Capsules, pet profiles, in-game progress, promo codes)</td><td><strong>Contract performance</strong> — Art. 6(1)(b) (necessary to provide the app features you request)</td></tr>
+      <tr><td>Cloud synchronization &amp; E2E-encrypted backup across devices</td><td><strong>Contract performance</strong> — Art. 6(1)(b) (core sync service requested when using the app/account; E2E media backup enabled by your explicit passphrase setup)</td></tr>
+      <tr><td>Feedback submission, optional attachments, anti-flooding ledger, and developer email notification via Resend</td><td><strong>Contract performance / Legitimate interest</strong> — Art. 6(1)(b) &amp; Art. 6(1)(f) (responding to user support/bug reports, preventing abuse, and improving the app)</td></tr>
+      <tr><td>Technical crash &amp; diagnostic logs (Firebase Crashlytics &amp; Firestore <code>diagnostic_logs</code>) and non-PII technical metadata (<code>users/{uid}</code>)</td><td><strong>Legitimate interest</strong> — Art. 6(1)(f) (ensuring app stability, security, and sync reliability, with PII redaction and no diary content; activated only after onboarding)</td></tr>
+      <tr><td>Account deletion, cloud data erasure, and feedback anonymization</td><td><strong>Legal obligation</strong> — Art. 6(1)(c) (compliance with GDPR Art. 17 right to erasure)</td></tr>
     </table>
 
     <h2>4. Data Sharing</h2>
-    <p>We do <strong>not</strong> sell or rent your personal data. The only third parties that receive any data are the technical service providers listed in Section 3 (Google Firebase, Supabase, and Google Sign-In).</p>
-    <p><strong>Developer access depends on your encryption choice:</strong></p>
-    <ul>
-      <li><strong>With encryption enabled:</strong> Even the developer cannot read your sensitive data. Google stores only ciphertext, which is meaningless without your passphrase.</li>
-      <li><strong>Without encryption:</strong> The developer can access your data on Firebase if needed (e.g., for account recovery, support requests, or policy enforcement).</li>
-    </ul>
-    <p><strong>Feedback:</strong> Feedback messages include your user ID, email address (if signed in), app version, and generic device info (brand, hardware model, OS version — no unique device IDs) so the developer can troubleshoot and follow up with you if needed. When you delete your account, all feedback is anonymized (user ID and email are removed).</p>
+    <p>We do <strong>not</strong> sell, rent, or trade your personal data. Data is transmitted exclusively to the technical sub-processors listed in Section 3.1 to operate the app. When you use the in-app Share feature (e.g., sharing a Polaroid, Postcard, Video Recap, GDPR export, or exported local log file), you choose the destination app directly through your device's operating system share sheet.</p>
 
-    <h2>5. Data Retention</h2>
+    <h2>5. Data Retention &amp; Deletion</h2>
     <table>
       <tr><th>Data type</th><th>Retention period</th><th>Deletion method</th></tr>
-      <tr><td>Memory metadata (Firestore)</td><td>Until you delete the memory or your account</td><td>Immediate deletion from Cloud Firestore</td></tr>
-      <tr><td>Encrypted photo &amp; voice note blobs (Supabase Storage)</td><td>Until you delete the memory or your account</td><td>Immediate deletion via Row-Level-Security-protected delete call: when you delete a memory or your account, every encrypted media blob under your folder is wiped before the auth account itself is dropped.</td></tr>
-      <tr><td>App-usage metadata (<code>users/{uid}</code>)</td><td>Until you delete your account</td><td>Immediate deletion from Cloud Firestore</td></tr>
-      <tr><td>Technical crash &amp; diagnostic logs (Crashlytics / <code>diagnostic_logs</code>)</td><td>Retained temporarily for bug diagnosis (up to 90 days in Crashlytics; periodic cleanup on Firestore)</td><td>Contains only redacted technical error/stack traces (no diary content); purged periodically</td></tr>
-      <tr><td>Memories and photos (local)</td><td>Until you delete them, log out, uninstall the app, or clear app data</td><td>Removed from device storage</td></tr>
-      <tr><td>Account data (email, UID)</td><td>Until you delete your account</td><td>Immediate deletion from Firebase Authentication</td></tr>
-      <tr><td>In-game progress</td><td>Until you delete your account</td><td>Immediate deletion from Firestore</td></tr>
-      <tr><td>Feedback (with user ID)</td><td>Retained indefinitely for product improvement; anonymized immediately on account deletion</td><td>User ID and email set to null; message content retained</td></tr>
-      <tr><td>Encryption metadata (salt, token)</td><td>Until you delete your account</td><td>Deleted with account data</td></tr>
+      <tr><td>Memory metadata, albums, to-dos, Time Capsules, birthday, pet profiles, in-app progress, preferences, <code>users/{uid}</code> (Firestore)</td><td>Until you delete the item or your account</td><td>Immediate deletion from Cloud Firestore</td></tr>
+      <tr><td>Encrypted photo &amp; voice note blobs (Supabase Storage <code>memories</code>)</td><td>Until you delete the memory or your account</td><td>Immediate deletion via RLS-authorized API call: deleting a single memory removes its primary photo, extra photos, and voice note blobs; deleting your account wipes your entire user folder before the auth account is removed</td></tr>
+      <tr><td>Account credentials (Firebase Auth)</td><td>Until you delete your account</td><td>Immediate deletion from Firebase Authentication after re-authentication</td></tr>
+      <tr><td>Feedback messages (Firestore <code>feedback</code>)</td><td>Up to 24 months with user identifiers, or anonymized immediately upon account deletion</td><td>On account deletion, <code>userId</code> and <code>userEmail</code> are immediately set to <code>null</code>; anonymized text may be kept for product history</td></tr>
+      <tr><td>Feedback attachments (Supabase Storage <code>feedback-attachments</code>) &amp; rate-limit ledger (<code>public.feedback_submissions</code>)</td><td>Up to 12 months for troubleshooting, or deleted immediately upon account deletion</td><td>Immediate server-side deletion via the authenticated <code>delete-user-data</code> Edge Function during account deletion (or upon email request)</td></tr>
+      <tr><td>Technical crash &amp; diagnostic logs (Crashlytics / Firestore <code>diagnostic_logs</code>)</td><td>Up to 90 days (Crashlytics automatic 90-day retention; periodic cleanup on Firestore)</td><td>Contains only redacted technical error traces (zero diary content); purged within 90 days</td></tr>
+      <tr><td>Promo code redemption UID (<code>promo_codes/{code}.usedBy</code>)</td><td>Duration of the promo campaign to prevent duplicate redemptions</td><td>Pseudo-random Firebase UID only; disconnected from any personal identity once Firebase Auth account is deleted</td></tr>
+      <tr><td>Local memories, photos, voice notes, widget cache &amp; local logs</td><td>Until you delete them, sign out, delete your account, clear app data, or uninstall</td><td>Cleared on sign-out / account deletion or uninstalled from device</td></tr>
     </table>
-    <p>When you delete your account, you are re-authenticated first, then every encrypted photo blob in your Supabase Storage folder is wiped (using your Firebase token to authorise the delete via RLS), followed by all Firestore documents and the Firebase Authentication record. This action is irreversible.</p>
+    <p><strong>How to delete your account:</strong> You can delete your account and cloud data instantly inside the app (<em>Settings → Account / Your Data → Delete Account</em>), or request deletion without reinstalling the app by following our <a href="https://albertobissaccodev.github.io/mydailymemoryprivacypolicy.github.io/delete-account/">Account Deletion Guide</a>.</p>
 
-    <h2>6. Your Rights</h2>
-    <p>You have the right to:</p>
+    <h2>6. Your Privacy Rights</h2>
+    <p>Under the GDPR (EU Regulation 2016/679) and applicable privacy laws, you have the right to:</p>
     <ul>
-      <li><strong>Access</strong> your data &mdash; all your data is visible within the app; you can also export all your data via the "Export my data (GDPR)" button in Settings</li>
-      <li><strong>Delete</strong> your data &mdash; use "Delete account" in Settings to remove all cloud data (Firestore, Authentication, plus the scheduled Cloudinary purge described in Section 5)</li>
-      <li><strong>Rectify</strong> your data &mdash; edit or delete any memory at any time</li>
-      <li><strong>Data portability</strong> &mdash; export your data in a standard format via the in-app export feature</li>
-      <li><strong>Withdraw consent</strong> &mdash; sign out to stop cloud sync; uninstall to remove all local data</li>
-      <li><strong>Object to processing</strong> &mdash; contact us to object to specific processing activities</li>
+      <li><strong>Access</strong> your data (Art. 15) — view your data in-app or export a complete JSON copy via <em>"Export my data (GDPR)"</em> in Account settings</li>
+      <li><strong>Rectify</strong> inaccurate data (Art. 16) — edit memories, albums, to-dos, or profile details anytime (contact us by email if you need your locked birthday reset)</li>
+      <li><strong>Erase</strong> your data (Art. 17) — use <em>"Delete account"</em> in-app or submit a web/email request via our <a href="https://albertobissaccodev.github.io/mydailymemoryprivacypolicy.github.io/delete-account/">Account Deletion page</a></li>
+      <li><strong>Restrict processing</strong> (Art. 18) — contact us to request temporary restriction of processing in the cases provided by law</li>
+      <li><strong>Data portability</strong> (Art. 20) — export your structured personal data in standard JSON format from the app</li>
+      <li><strong>Object to processing</strong> (Art. 21) — object to processing based on legitimate interest (such as diagnostic logs or feedback processing) by contacting us</li>
+      <li><strong>Withdraw consent</strong> (Art. 7(3)) — revoke optional permissions in OS settings, sign out, or delete your account at any time without affecting prior lawful processing</li>
+    </ul>
+    <p><strong>No Automated Decision-Making or Profiling (GDPR Art. 22):</strong> MyDailyMemory does not carry out automated decision-making or profiling producing legal or similarly significant effects on you.</p>
+
+    <h3>6.1 Supervisory Authority (EU / Italy)</h3>
+    <p>If you believe your personal data has been processed unlawfully, you have the right to lodge a complaint with your national supervisory authority:</p>
+    <ul>
+      <li><strong>Italy:</strong> Garante per la Protezione dei Dati Personali — <a href="https://www.gpdp.it" target="_blank" rel="noopener">www.gpdp.it</a></li>
+      <li><strong>Other EU/EEA countries:</strong> <a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en" target="_blank" rel="noopener">European Data Protection Board Members</a></li>
     </ul>
 
-    <h3>6.1 For EU users (GDPR)</h3>
-    <p>Under the General Data Protection Regulation (EU) 2016/679, you have the right to lodge a complaint with your national data protection supervisory authority if you believe your data has been processed unlawfully.</p>
-    <ul>
-      <li><strong>Italy:</strong> Garante per la Protezione dei Dati Personali &mdash; <a href="https://www.gpdp.it" target="_blank">www.gpdp.it</a></li>
-    </ul>
-    <p>For a list of all EU supervisory authorities, visit: <a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en" target="_blank">European Data Protection Board</a></p>
-
-    <h3>6.2 For California users (CCPA)</h3>
-    <p>Under the California Consumer Privacy Act, you have the right to know what personal information is collected, request deletion, and opt out of the "sale" of personal information. <strong>We do not sell your personal information.</strong> To exercise your rights, contact us at the email below.</p>
+    <h3>6.2 California Residents (CCPA / CPRA)</h3>
+    <p>Under the California Consumer Privacy Act as amended by the CPRA, California residents have the right to know what personal information is collected, request deletion, request correction of inaccurate information, opt out of the sale or sharing of personal information, and not be discriminated against for exercising these rights. <strong>We do not sell or share your personal information for cross-context behavioral advertising.</strong> Contact us at <a href="mailto:alberto.bissacco.dev@gmail.com">alberto.bissacco.dev@gmail.com</a> to exercise any right.</p>
 
     <h2>7. Data Security</h2>
-    <p><strong>At-rest encryption (zero-knowledge):</strong></p>
     <ul>
-      <li>Sensitive data (photo bytes, titles, descriptions, mood, stickers, frame choice, birthday) is encrypted on your device using <strong>AES-256-GCM</strong> (authenticated encryption with a 128-bit tag) before leaving your phone. Photos are additionally stripped of EXIF metadata (GPS, camera serial, original timestamp) before encryption.</li>
-      <li>The encryption key is derived from your backup passphrase using PBKDF2-HMAC-SHA256 with 100,000 iterations and a per-user 256-bit random salt, making brute-force attacks computationally infeasible for sufficiently long passphrases</li>
-      <li>The key never leaves your device. It is cached only in the platform secure store (Android Keystore / iOS Keychain) and is wiped on sign-out</li>
-      <li>Even if someone gained access to Firebase or Cloudinary, they would only see encrypted blobs with no way to decrypt them without your passphrase</li>
-    </ul>
-    <p><strong>In-transit encryption:</strong></p>
-    <ul>
-      <li>All communication with Firebase is encrypted via HTTPS (TLS 1.2+, enforced by Google)</li>
-    </ul>
-    <p><strong>Additional security measures:</strong></p>
-    <ul>
-      <li>Cloud data is stored on Google's infrastructure with industry-standard security</li>
-      <li>App backups to Google Cloud (Android Auto Backup / Google Drive) are disabled to prevent unintended data exposure. Direct device-to-device transfer &mdash; the Android flow that copies your apps and data when you set up a new phone &mdash; <em>is</em> supported, so your memories move with you when you change device. Those bytes travel only between your two devices and never reach our servers or Google's. The cached encryption key is deliberately excluded from the transfer, so on the new device you are asked for your backup password again.</li>
-      <li>Release builds use code obfuscation to protect against reverse engineering</li>
-      <li>Firebase security rules prevent unauthorized access to user data</li>
+      <li><strong>At-rest zero-knowledge encryption:</strong> AES-256-GCM (128-bit authentication tag) with PBKDF2-HMAC-SHA256 (600,000 iterations, 256-bit random salt per user). EXIF metadata (GPS, camera serial, original timestamp) is stripped from photos before encryption and upload.</li>
+      <li><strong>In-transit encryption:</strong> All network traffic with Firebase, Supabase, and Resend is encrypted via HTTPS (TLS 1.2+). On Android, cleartext HTTP traffic is disabled at the OS level (<code>cleartextTrafficPermitted="false"</code>) and release builds trust only system Certificate Authorities.</li>
+      <li><strong>Key isolation &amp; auto-relock:</strong> Derived keys stay strictly inside Android Keystore / iOS Keychain, are cleared from RAM after background inactivity, and are wiped on sign-out.</li>
+      <li><strong>Backup &amp; device-transfer controls:</strong> Android cloud auto-backup to Google Drive is disabled to prevent unencrypted local data from leaving your phone. Direct device-to-device (D2D) transfer is supported for seamless phone upgrades, with the cached E2E encryption key explicitly excluded so you must re-enter your passphrase on the new phone.</li>
+      <li><strong>Access controls &amp; hardening:</strong> Strict per-user Firebase Security Rules, Supabase Row-Level Security policies, server-side RS256 Firebase JWT verification in Edge Functions, and code obfuscation in release builds.</li>
     </ul>
 
     <h2>8. Children's Privacy</h2>
-    <p><strong>Outside the EU:</strong> MyDailyMemory is not directed at children under 13. We do not knowingly collect personal information from children under 13.</p>
-    <p><strong>In the European Union:</strong> MyDailyMemory is not directed at children under 16 (or the age of digital consent in your country, if lower, as permitted by GDPR Article 8). The app requires users to confirm they are at least 13 years old during account creation.</p>
-    <p>If you are a parent or guardian and believe your child has provided us with personal data, please contact us and we will delete it promptly.</p>
+    <p><strong>In the European Union / EEA:</strong> MyDailyMemory is not directed at children under <strong>16 years of age</strong>, or the lower minimum age of digital consent established by applicable national law in your Member State (for example, <strong>14 years old in Italy</strong> under Art. 2-quinquies of Italian Legislative Decree 196/2003), and never under 13.</p>
+    <p><strong>Outside the European Union / EEA:</strong> MyDailyMemory is not directed at children under <strong>13 years of age</strong> (in compliance with COPPA and equivalent laws).</p>
+    <p>The app requires age confirmation during onboarding and account registration, and enforces minimum age validation when setting a birthday. We do not knowingly collect personal data from children below the applicable age threshold. If you are a parent or guardian and believe your child has provided personal data to us, contact <a href="mailto:alberto.bissacco.dev@gmail.com">alberto.bissacco.dev@gmail.com</a> and we will promptly delete it.</p>
 
     <h2>9. Permissions Used</h2>
     <table>
       <tr><th>Permission</th><th>Reason</th></tr>
-      <tr><td>Camera</td><td>Take photos for your memories (optional)</td></tr>
-      <tr><td>Microphone (<code>RECORD_AUDIO</code>)</td><td>Record optional short voice notes or ambient audio clips (up to 30 seconds) attached to your memories</td></tr>
-      <tr><td>Biometrics (<code>USE_BIOMETRIC</code>)</td><td>Optional Diary Lock via Android BiometricPrompt (fingerprint, face unlock, or device PIN). Handled entirely by the OS; the app never accesses biometric data.</td></tr>
-      <tr><td>Photo library / Read media images</td><td>Select existing photos for your memories</td></tr>
-      <tr><td>Notifications</td><td>Send daily reminders at your preferred time</td></tr>
-      <tr><td>Schedule exact alarm / Use exact alarm</td><td>Deliver daily reminders at the exact time you choose, even when the device is in low-power mode (Android only)</td></tr>
-      <tr><td>Receive boot completed</td><td>Re-arm scheduled reminders after the device reboots (Android only)</td></tr>
+      <tr><td>Camera</td><td>Capture photos for your daily memories (optional)</td></tr>
+      <tr><td>Microphone (<code>RECORD_AUDIO</code> / <code>NSMicrophoneUsageDescription</code>)</td><td>Record optional voice notes / ambient clips (up to 30s) and use on-device voice dictation (optional)</td></tr>
+      <tr><td>Speech Recognition (<code>NSSpeechRecognitionUsageDescription</code> / OS recognizer)</td><td>Strictly on-device speech-to-text dictation for memory notes and Time Capsules; audio is not uploaded to cloud servers (optional)</td></tr>
+      <tr><td>Biometrics (<code>USE_BIOMETRIC</code> / <code>NSFaceIDUsageDescription</code>)</td><td>Optional Diary Lock using Android BiometricPrompt or iOS Face ID / Touch ID / device passcode; handled entirely by the OS</td></tr>
+      <tr><td>Photo Library Read &amp; Save (<code>READ_MEDIA_IMAGES</code> / <code>WRITE_EXTERNAL_STORAGE</code> &le; Android 10 / iOS Photo Library)</td><td>Select existing photos for memories, optional on-device Auto-Import check, and save exported cards/recaps to your gallery (optional)</td></tr>
+      <tr><td>Notifications</td><td>Deliver daily reminders, urgent countdowns, throwback memories, and Time Capsule unlock alerts (optional)</td></tr>
+      <tr><td>Schedule Exact Alarm (Android)</td><td>Deliver reminders at your exact chosen time even in Doze/low-power mode (optional; falls back to inexact if denied)</td></tr>
+      <tr><td>Receive Boot Completed (Android)</td><td>Re-arm scheduled local reminders after device reboot</td></tr>
+      <tr><td>Background Execution (<code>WorkManager</code> / iOS <code>BGTaskScheduler</code>)</td><td>Run the optional local Auto-Import photo count check before your evening reminder</td></tr>
       <tr><td>Vibration</td><td>Haptic feedback on interactions</td></tr>
-      <tr><td>Internet / Network state</td><td>Cloud sync and encrypted backup of photos and voice notes</td></tr>
+      <tr><td>Internet / Network State</td><td>Account authentication, cloud sync, encrypted media backup, remote sale config, feedback submission, and crash diagnostics</td></tr>
     </table>
-    <p>All permissions related to user content (Camera, Microphone, Biometrics, Photo library, Notifications) are optional. The app works without granting them, with reduced functionality.</p>
 
-    <h2>10. Cookies and Tracking Technologies</h2>
-    <p>MyDailyMemory is a mobile application and does <strong>not</strong> use HTTP cookies. We use the following local storage mechanisms:</p>
+    <h2>10. Local Storage &amp; Tracking Technologies</h2>
+    <p>MyDailyMemory is a native mobile app and does <strong>not</strong> use HTTP cookies or advertising trackers. It uses:</p>
     <ul>
-      <li><strong>SharedPreferences:</strong> Local key-value storage for app settings, game progress, and user preferences. This data stays on your device.</li>
-      <li><strong>Flutter Secure Storage:</strong> Encrypted local storage for the encryption key derived from your passphrase. This data stays on your device.</li>
-      <li><strong>Firebase services:</strong> Cloud storage as described in Section 3. Firebase may use its own internal mechanisms for session management.</li>
+      <li><strong>SharedPreferences / UserDefaults:</strong> Local preferences, in-app progress, and encrypted (<code>enc:</code>) memory records when E2E is unlocked.</li>
+      <li><strong>Flutter Secure Storage (Android Keystore / iOS Keychain):</strong> Hardware-backed local cache for the derived E2E encryption key.</li>
+      <li><strong>App private storage:</strong> Local photos, voice notes, rotating technical log file (max 200 KB), and temporary video recap/export files.</li>
+      <li><strong>Firebase &amp; Supabase auth tokens:</strong> Internal session tokens required strictly for authenticated cloud sync.</li>
     </ul>
-    <p>We do <strong>not</strong> use any third-party analytics, tracking, behavioral profiling, or advertising SDKs.</p>
 
-    <h2>11. Changes to This Policy</h2>
-    <p>We may update this Privacy Policy from time to time. The "Last updated" date at the top will reflect the most recent revision. Continued use of the app after changes constitutes acceptance of the updated policy.</p>
+    <h2>11. Changes to This Privacy Policy</h2>
+    <p>We may update this Privacy Policy to reflect changes in the app, infrastructure, or legal requirements. The "Last updated" date at the top indicates the latest revision. For material changes, we will notify you prominently within the app (and obtain fresh consent wherever required by applicable law).</p>
 
     <h2>12. Data Controller &amp; Contact</h2>
-    <p><strong>Data Controller:</strong> Alberto Bissacco (independent developer)</p>
-    <p><strong>Email:</strong> privacy@mydailymemory.app</p>
-    <p>For any privacy-related questions, data access requests, deletion requests, or concerns, please contact us at the email above. We will respond within 30 days as required by GDPR.</p>
+    <p><strong>Data Controller:</strong> Alberto Bissacco (independent developer, Italy)</p>
+    <p><strong>Email:</strong> <a href="mailto:alberto.bissacco.dev@gmail.com">alberto.bissacco.dev@gmail.com</a></p>
+    <p>For any privacy inquiry or to exercise your rights under GDPR or CCPA/CPRA, write to the email address above. We respond within 30 days as required by GDPR Article 12(3).</p>
 
   </div>
 
   <!-- ==================== ITALIANO ==================== -->
   <div id="lang-it" class="lang-section">
 
-    <p><strong>Ultimo aggiornamento:</strong> 14 dicembre 2026</p>
-    <p>MyDailyMemory ("noi", "l'app") &egrave; un'applicazione di diario visivo personale. Ci impegniamo a proteggere la tua privacy e ad essere trasparenti sui dati che raccogliamo.</p>
+    <p><strong>Ultimo aggiornamento:</strong> 25 dicembre 2026</p>
+    <p>MyDailyMemory ("noi", "l'app") &egrave; un'applicazione di diario fotografico personale sviluppata e gestita da <strong>Alberto Bissacco</strong> (sviluppatore indipendente, con sede in Italia). La presente Informativa sulla Privacy (resa ai sensi dell'Art. 13 del Regolamento UE 2016/679 — GDPR e del D.Lgs. 196/2003 come modificato dal D.Lgs. 101/2018) spiega quali dati trattiamo, per quali finalit&agrave;, come funziona la crittografia end-to-end, quali fornitori tecnici utilizziamo e come puoi esercitare i tuoi diritti.</p>
 
     <h2>1. Dati che raccogliamo</h2>
 
     <h3>1.1 Dati che fornisci tu</h3>
     <table>
       <tr><th>Tipo di dato</th><th>Dettagli</th><th>Finalit&agrave;</th></tr>
-      <tr><td>Foto</td><td>Scattate con la fotocamera o selezionate dalla galleria</td><td>Salvare i tuoi ricordi quotidiani</td></tr>
-      <tr><td>Note vocali e audio ambiente</td><td>Brevi clip audio opzionali (fino a 30s) registrate col microfono</td><td>Arricchire i ricordi con la tua voce o i suoni del momento</td></tr>
-      <tr><td>Metadati dei ricordi e album</td><td>Titolo, descrizione, umore, etichette, stato preferito, album locali</td><td>Organizzare, cercare e arricchire i tuoi ricordi</td></tr>
-      <tr><td>Indirizzo email</td><td>Solo se crei un account</td><td>Autenticazione e recupero account</td></tr>
-      <tr><td>Nome visualizzato</td><td>Solo se accedi con Google</td><td>Mostrare il tuo nome nell'app</td></tr>
-      <tr><td>Feedback</td><td>Messaggi (ed eventuali allegati) inviati tramite la funzione feedback, insieme a dati generici del dispositivo (marca, modello hardware, versione OS, versione app)</td><td>Migliorare l'app e risolvere bug specifici per dispositivo</td></tr>
+      <tr><td>Foto</td><td>Scattate con la fotocamera, selezionate dalla galleria o condivise verso l'app</td><td>Conservare i tuoi ricordi quotidiani, creare video recap in locale ed eseguire il backup cifrato opzionale</td></tr>
+      <tr><td>Note vocali e dettatura vocale</td><td>Brevi clip audio opzionali (fino a 30 secondi, <code>.m4a</code>) registrate col microfono; dettatura vocale testuale eseguita esclusivamente sul dispositivo</td><td>Arricchire i ricordi con la tua voce/audio ambiente o dettare note senza inviare audio a servizi AI esterni</td></tr>
+      <tr><td>Metadati dei ricordi</td><td>Titoli, descrizioni, umori, etichette/sticker, etichette e umori personalizzati, preferiti, scelta cornice</td><td>Organizzare, cercare, filtrare e personalizzare il diario</td></tr>
+      <tr><td>Album personalizzati e lista To-Do</td><td>Nomi/contenuti degli album e attivit&agrave; personali create nell'app</td><td>Organizzare i ricordi in raccolte e sincronizzare i tuoi obiettivi tra dispositivi</td></tr>
+      <tr><td>Capsule del Tempo</td><td>Titolo, messaggio, data di creazione, data di sblocco, stato di apertura, eventuale ID ricordo collegato</td><td>Sigillare messaggi personali da riaprire in una data futura</td></tr>
+      <tr><td>Compleanno (solo giorno e mese)</td><td>Vengono salvati solo giorno e mese (l'anno viene controllato solo in locale per verificare l'et&agrave; minima e non viene mai memorizzato)</td><td>Mostrare la celebrazione e sbloccare i traguardi di compleanno</td></tr>
+      <tr><td>Profili dei compagni virtuali</td><td>Nomi personalizzati scelti per i compagni, punti amicizia (XP), interazioni, accessori e ciotole</td><td>Personalizzare e sincronizzare i compagni del diario</td></tr>
+      <tr><td>Credenziali e profilo account</td><td>Indirizzo email (se ti registri con email/password o Google Sign-In); nome visualizzato e URL foto profilo (solo con Google Sign-In)</td><td>Autenticazione, recupero account e sincronizzazione multi-dispositivo</td></tr>
+      <tr><td>Feedback ed eventuali allegati</td><td>Categoria, testo del messaggio, eventuali screenshot o brevi video (archiviati <strong>non cifrati</strong> per la diagnosi), UID Firebase, email (se connesso), versione app e dati generici del dispositivo (marca, modello hardware, versione OS)</td><td>Risolvere bug, migliorare l'app e rispondere alle richieste di supporto</td></tr>
     </table>
 
-    <h3>1.2 Dati generati automaticamente</h3>
+    <h3>1.2 Dati generati automaticamente (solo dopo l'onboarding)</h3>
+    <p>Nessun invio diagnostico remoto, crash reporting o sessione cloud anonima viene avviato prima che tu completi la schermata di onboarding iniziale.</p>
     <table>
       <tr><th>Tipo di dato</th><th>Finalit&agrave;</th></tr>
-      <tr><td>Preferenze notifiche</td><td>Programmare i promemoria giornalieri all'orario preferito</td></tr>
-      <tr><td>Progressi di gioco</td><td>Monete, traguardi, acquisti nel negozio, sfide giornaliere</td></tr>
-      <tr><td>Timestamp dei salvataggi</td><td>Adattare il timing delle notifiche smart alle tue abitudini</td></tr>
-      <tr><td>Metadati tecnici d'uso (<code>users/{uid}</code>)</td><td>Stato tecnico privo di PII (ultima data di apertura, conteggio giorni di apertura, versione app, piattaforma OS, stato onboarding, stato E2E, modalit&agrave; notifiche) usato per affidabilit&agrave; del sync e diagnostica</td></tr>
-      <tr><td>Log diagnostici e crash tecnici</td><td>Stack trace, report del watchdog di avvio, dati generici del dispositivo (marca, modello hardware, versione OS) e breadcrumb tecnici redatti inviati a Firebase Crashlytics e Firestore (<code>diagnostic_logs</code>) nelle build release per correggere i bug (non include mai identificativi univoci del dispositivo, contenuti del diario, foto, passphrase o token)</td></tr>
+      <tr><td>Preferenze notifiche e orari di salvataggio locali</td><td>Programmare promemoria giornalieri, countdown serali, ricordi passati e sblocchi Capsule del Tempo (lo storico degli orari di salvataggio resta locale per adattare le notifiche smart)</td></tr>
+      <tr><td>Progressi in-app e preferenze</td><td>Monete virtuali, storico transazioni monete, streak, traguardi, oggetti del negozio, sfide giornaliere, eventi stagionali, riscatto codici promo (<code>promo_codes/{code}.usedBy</code>), lingua, impostazioni auto-import</td></tr>
+      <tr><td>Metadati tecnici d'uso (<code>users/{uid}</code>)</td><td>Stato tecnico privo di PII (ultima data di apertura, conteggio giorni di apertura, versione app, piattaforma OS, flag ospite, step onboarding, stato E2E, modalit&agrave; notifiche) per affidabilit&agrave; del sync e diagnostica</td></tr>
+      <tr><td>Log diagnostici e crash tecnici</td><td>Stack trace, report del watchdog di avvio, dati generici del dispositivo (marca, modello hardware, versione OS) e breadcrumb tecnici redatti inviati nelle build release a Firebase Crashlytics e Firestore (<code>diagnostic_logs</code>) per correggere bug (email, JWT, token Bearer e query token vengono rimossi; non include mai contenuti del diario, foto, note vocali o passphrase)</td></tr>
+      <tr><td>Registro anti-abuso feedback</td><td>Record tecnico su Supabase PostgreSQL (<code>public.feedback_submissions</code>: UID Firebase, flag anonimo, ID feedback, numero/dimensione allegati, timestamp) per prevenire spam e flood</td></tr>
     </table>
 
     <h3>1.3 Dati che NON raccogliamo</h3>
     <div class="highlight">
       <ul>
-        <li><strong>Non</strong> raccogliamo la tua posizione</li>
-        <li><strong>Non</strong> raccogliamo identificativi univoci del dispositivo o dell'hardware (come IMEI, ANDROID_ID, numero di serie, indirizzo MAC o nome personalizzato del telefono)</li>
-        <li><strong>Non</strong> accediamo, leggiamo n&eacute; memorizziamo dati biometrici (il blocco con impronta/volto &egrave; gestito interamente dal sistema operativo)</li>
+        <li><strong>Non</strong> raccogliamo la tua posizione GPS (i metadati EXIF incluso il GPS vengono rimossi dalle foto prima dell'upload cloud, e l'Auto-Import opzionale legge la galleria con <code>mediaLocation: false</code>)</li>
+        <li><strong>Non</strong> raccogliamo identificativi univoci del dispositivo o dell'hardware (n&eacute; IMEI, ANDROID_ID, numero di serie, indirizzo MAC, IDFA, AD_ID o nome personalizzato del telefono)</li>
+        <li><strong>Non</strong> accediamo, leggiamo n&eacute; memorizziamo dati biometrici (impronta, Face ID o PIN sono gestiti esclusivamente dal sistema operativo)</li>
+        <li><strong>Non</strong> inviamo foto, testi o voce a servizi AI o LLM cloud di terze parti (la dettatura usa esclusivamente il riconoscimento vocale locale sul dispositivo; lo scontorno 2.5D dei video recap avviene sul dispositivo tramite Google ML Kit)</li>
         <li><strong>Non</strong> utilizziamo SDK pubblicitari, di analytics comportamentale o di tracciamento cross-app</li>
-        <li><strong>Non</strong> vendiamo i tuoi dati a terze parti</li>
+        <li><strong>Non</strong> vendiamo n&eacute; cediamo i tuoi dati personali per finalit&agrave; pubblicitarie</li>
       </ul>
     </div>
 
     <h3>1.4 Pubblicit&agrave; e Acquisti In-App</h3>
-    <p>La versione attuale di MyDailyMemory <strong>non</strong> mostra annunci pubblicitari e <strong>non</strong> include alcun SDK pubblicitario (Google AdMob) n&eacute; SDK di fatturazione in-app. Non viene raccolto alcun identificatore pubblicitario (IDFA / AD_ID).</p>
+    <p>MyDailyMemory <strong>non</strong> mostra annunci pubblicitari e <strong>non</strong> include alcun SDK pubblicitario (nessun Google AdMob, nessun IDFA / AD_ID) n&eacute; SDK di pagamento in-app con denaro reale. Le funzionalit&agrave; Premium opzionali si sbloccano gratuitamente in modo permanente tramite traguardi di utilizzo nell'app o codici promozionali.</p>
 
-    <h2>2. Come vengono protetti i tuoi dati (E2E Encryption opzionale)</h2>
-    <p>MyDailyMemory <strong>offre crittografia end-to-end opzionale con una password di backup scelta da te</strong>. Questa è una tua scelta:</p>
+    <h3>1.5 Natura facoltativa del conferimento (Art. 13(2)(e) GDPR)</h3>
+    <p>Il conferimento dei dati &egrave; facoltativo. Creare un account non &egrave; obbligatorio: puoi usare l'app come ospite, ma senza un account registrato i tuoi dati non potranno essere recuperati su un altro dispositivo. Se scegli di non impostare una password di backup E2E, il backup cloud di foto, note vocali e Capsule del Tempo resta disabilitato (restano solo sul dispositivo). I permessi di sistema (Fotocamera, Microfono, Galleria, Biometria, Notifiche) sono opzionali e la loro negazione limita soltanto la relativa funzione.</p>
+
+    <h2>2. Come proteggiamo i tuoi dati (Crittografia E2E opzionale)</h2>
+    <p>MyDailyMemory offre <strong>crittografia end-to-end (E2E) opzionale a conoscenza zero</strong> protetta da una password di backup scelta da te:</p>
     <ul>
-      <li><strong>Se abiliti la crittografia:</strong> I tuoi dati vengono crittografati sul tuo dispositivo prima di raggiungere i nostri server. Lo sviluppatore non può leggerli—archiviazione a conoscenza zero.</li>
-      <li><strong>Se salti la crittografia:</strong> I tuoi dati vengono archiviati in testo semplice su Firebase. Lo sviluppatore può leggerli se necessario (ad es. per supporto o recupero account).</li>
+      <li><strong>Se abiliti la crittografia E2E:</strong> I tuoi contenuti sensibili vengono cifrati sul dispositivo prima di lasciare il telefono. N&eacute; lo sviluppatore n&eacute; i fornitori cloud possono leggerli.</li>
+      <li><strong>Se salti la crittografia E2E:</strong> Il backup cloud di foto, note vocali e Capsule del Tempo viene <strong>bloccato</strong> (restano solo in locale sul dispositivo). Tuttavia, i metadati testuali sincronizzati su Firestore (titoli, descrizioni, umori, etichette, album, to-do, giorno/mese del compleanno) vengono archiviati in chiaro e sono tecnicamente leggibili dallo sviluppatore per supporto o manutenzione.</li>
     </ul>
 
-    <h3>2.1 Dettagli della crittografia</h3>
+    <h3>2.1 Dettagli crittografici</h3>
     <ul>
-      <li><strong>Algoritmo:</strong> AES-256-GCM con tag di autenticazione a 128 bit (crittografia autenticata: protegge sia riservatezza sia integrità). I dati più vecchi possono ancora essere letti tramite legacy AES-256-CBC per retrocompatibilità; i nuovi dati vengono sempre scritti con GCM.</li>
-      <li><strong>Derivazione della chiave:</strong> PBKDF2-HMAC-SHA256 con 100.000 iterazioni e salt casuale a 256 bit per utente (resiste agli attacchi brute-force)</li>
-      <li><strong>Cosa viene cifrato:</strong> Byte delle foto, byte delle note vocali, titoli dei ricordi, descrizioni, umore (principale e per ogni foto extra), etichette/sticker, scelta della cornice, data di nascita</li>
-      <li><strong>Cosa NON viene cifrato:</strong> ID e data di creazione del ricordo, flag preferito, progressi di gioco (monete, traguardi, articoli del negozio), preferenze notifiche. Gli URL di foto e note vocali sono memorizzati in chiaro ma i byte sottostanti sono cifrati: il solo URL non rivela il contenuto.</li>
-      <li><strong>Posizione della chiave e auto-blocco:</strong> Derivata dalla tua password sul tuo dispositivo e cachata solo nello store sicuro della piattaforma (Android Keystore / iOS Keychain). Non lascia mai il tuo telefono e non viene mai caricata su alcun server. Quando l'app resta in background oltre il tempo di inattivit&agrave; impostato, la chiave in memoria viene azzerata automaticamente dalla RAM e ricaricata solo al rientro (dopo la verifica biometrica/PIN se il Blocco Diario &egrave; attivo).</li>
+      <li><strong>Algoritmo:</strong> <strong>AES-256-GCM</strong> con tag di autenticazione a 128 bit (crittografia autenticata a protezione di riservatezza e integrit&agrave;). Eventuali record storici in AES-256-CBC restano leggibili per retrocompatibilit&agrave;; tutte le nuove scritture usano AES-256-GCM.</li>
+      <li><strong>Derivazione della chiave:</strong> <strong>PBKDF2-HMAC-SHA256 con 600.000 iterazioni</strong> (standard OWASP) e salt casuale a 256 bit per utente. Gli account v1 precedenti all'aggiornamento restano supportati a 100.000 iterazioni fino al cambio password.</li>
+      <li><strong>Cosa viene cifrato (con E2E attiva):</strong> Byte delle foto, byte delle note vocali, titoli, descrizioni, umori, etichette/sticker, scelta cornice (foto principale ed extra), album personalizzati, lista to-do, catalogo etichette/umori personalizzati, titoli e messaggi delle Capsule del Tempo, compleanno (giorno/mese).</li>
+      <li><strong>Cosa NON viene cifrato sui server cloud:</strong> ID e data del ricordo, flag preferito, riferimenti di archiviazione (<code>sb://...</code> — i byte sottostanti sono cifrati, quindi il riferimento da solo non rivela il contenuto), date di creazione/sblocco e stato apertura delle Capsule del Tempo, profili dei compagni virtuali (inclusi eventuali nomi personalizzati del pet), progressi di gioco (monete, streak, traguardi, negozio, sfide, eventi stagionali), preferenze notifiche/auto-import/app, metadati tecnici <code>users/{uid}</code> e messaggi/allegati feedback.</li>
+      <li><strong>Archiviazione locale e Widget Home:</strong> Con E2E attiva, i metadati dei ricordi in <code>SharedPreferences</code> sono cifrati in locale (prefisso <code>enc:</code>). I file foto/audio locali, album/to-do/capsule locali e la miniatura del Widget Home Android sono protetti dalla crittografia di sistema del dispositivo. Se aggiungi il Widget Home Android, attivare la <em>Modalit&agrave; Privata</em> nasconde foto e titoli sul widget (nota: attivare solo il Blocco Biometrico senza Modalit&agrave; Privata non oscura un widget gi&agrave; presente sulla schermata Home).</li>
+      <li><strong>Posizione della chiave e auto-blocco:</strong> La chiave &egrave; derivata sul dispositivo e salvata solo nello store sicuro hardware (Android Keystore / iOS Keychain), non lascia mai il telefono e viene cancellata al logout. Quando l'app resta in background oltre il timeout configurato, la chiave in memoria viene azzerata automaticamente dalla RAM.</li>
     </ul>
 
-    <h3>2.2 Come funziona (se la abiliti)</h3>
+    <h3>2.2 Avviso sulla password di backup</h3>
     <div class="highlight">
-      <p><strong>Al primo accesso:</strong> Puoi facoltativamente impostare una password di backup. Se lo fai, l'app deriva una chiave di crittografia da essa utilizzando PBKDF2. Tutti i dati sensibili vengono quindi crittografati con questa chiave prima di essere inviati al cloud.</p>
-      <p><strong>Su un nuovo dispositivo:</strong> Inserisci la stessa password di backup, la chiave viene ri-derivata e tutti i dati crittografati diventano leggibili solo per te.</p>
-      <p><strong>⚠️ Se dimentichi la tua password:</strong> I tuoi dati nel cloud non possono essere recuperati—nessuno, nemmeno noi, ha la capacità di decifrarli. Perderai l'accesso a tutti i ricordi crittografati in modo permanente. <strong>Scrivi la tua password da qualche parte al sicuro.</strong></p>
-      <p><strong>Se scegli di NON abilitare la crittografia:</strong> Puoi saltare questo passaggio e continuare a usare l'app. I tuoi dati verranno archiviati in testo semplice e accessibili allo sviluppatore per scopi di supporto.</p>
+      <p><strong>⚠️ Se dimentichi la password di backup:</strong> Nessuno, nemmeno lo sviluppatore, pu&ograve; recuperare o decifrare i tuoi dati cifrati nel cloud. Puoi cambiare password in qualsiasi momento da un dispositivo gi&agrave; sbloccato (l'app ri-cifra automaticamente ricordi, media, album, to-do, etichette, compleanno e Capsule del Tempo). <strong>Conserva la password in un luogo sicuro.</strong></p>
     </div>
 
-    <h2>3. Sincronizzazione cloud e servizi di terze parti</h2>
-    <p>Se crei un account (email/password o Google Sign-In), i dati vengono sincronizzati nel cloud. I <strong>file foto e le note vocali</strong> vengono archiviati in <strong>Supabase Storage</strong> (bucket privato, vedi elenco servizi nella Sezione 3); solo un riferimento di archiviazione (URL) viene conservato in <strong>Google Firebase / Firestore</strong>, mai i byte dei media stessi. Tutti gli altri metadati dei ricordi vengono archiviati su Firestore.</p>
-
-    <h3>3.1 Se hai abilitato la crittografia (con password di backup):</h3>
+    <h2>3. Sincronizzazione Cloud, Modalit&agrave; Ospite e Sub-responsabili</h2>
+    <p>Una volta completato l'onboarding iniziale, l'app attiva la sessione per consentire il funzionamento del diario e l'eventuale passaggio a un account registrato:</p>
     <ul>
-      <li><strong>File foto e note vocali (crittografati):</strong> Archiviati in Supabase Storage come blob cifrati AES-256-GCM — Supabase non vede mai un'immagine o una clip audio decifrabile</li>
-      <li><strong>Metadati dei ricordi (crittografati):</strong> Titoli, descrizioni, umore, etichette — archiviati su Firestore come testo crittografato</li>
-      <li><strong>Data di nascita (crittografata):</strong> Salvata solo come blob crittografato su Firestore</li>
-      <li><strong>Progressi di gioco (NON crittografati):</strong> Monete, traguardi, stato negozio, progresso sfide giornaliere</li>
-      <li>Preferenze notifiche</li>
+      <li><strong>Account registrato (Email/Password o Google Sign-In):</strong> Metadati strutturati e preferenze sono sincronizzati su <strong>Cloud Firestore</strong>; foto e note vocali cifrate E2E (quando Premium e crittografia E2E sono entrambi attivi) vengono salvate in un bucket privato di <strong>Supabase Storage</strong>.</li>
+      <li><strong>Modalit&agrave; ospite:</strong> Dopo aver completato l'onboarding scegliendo Ospite, viene creata una sessione anonima Firebase con un UID casuale. Metadati testuali e progressi vengono sincronizzati su Firestore sotto tale UID anonimo (cifrati se imposti una password di backup, in chiaro altrimenti). Foto, note vocali e Capsule del Tempo non vengono mai caricate senza crittografia E2E (e il backup cloud dei media richiede anche Premium). I dati ospite non sono recuperabili su un altro dispositivo finch&eacute; non colleghi un account email o Google.</li>
     </ul>
-    <p><strong>Cosa vedono Firebase / Supabase:</strong> Solo dati incomprensibili per i dati sensibili. I dati crittografati sono privi di significato per Google, gli amministratori di Firebase, Supabase o chiunque non abbia la tua password di backup.</p>
 
-    <h3>3.2 Se NON hai abilitato la crittografia (hai saltato l'impostazione della password):</h3>
-    <ul>
-      <li><strong>File foto e note vocali (solo locali):</strong> Foto e note vocali <strong>non</strong> vengono mai caricate in chiaro su Supabase Storage — il backup cloud dei media &egrave; bloccato finch&eacute; la crittografia E2E non &egrave; attiva</li>
-      <li><strong>Metadati dei ricordi (testo semplice):</strong> Titoli, descrizioni, umore, etichette — leggibili su Firestore</li>
-      <li><strong>Data di nascita (testo semplice):</strong> Leggibile su Firestore</li>
-      <li><strong>Progressi di gioco (non crittografati):</strong> Monete, traguardi, stato negozio, progresso sfide giornaliere</li>
-      <li>Preferenze notifiche</li>
-    </ul>
-    <p><strong>Cosa vedono Firebase / Supabase:</strong> I metadati testuali su Firestore sono leggibili senza E2E; le foto restano esclusivamente sul dispositivo e non vengono inviate a Supabase.</p>
-    <p>Servizi di terze parti utilizzati:</p>
-    <ul>
-      <li><strong>Firebase Authentication</strong> (Google LLC, USA) &mdash; gestione account</li>
-      <li><strong>Cloud Firestore</strong> (Google LLC, USA) &mdash; metadati, metadati tecnici d'uso (<code>users/{uid}</code>), impostazioni, feedback e log diagnostici tecnici in sola scrittura (<code>diagnostic_logs</code>)</li>
-      <li><strong>Firebase Crashlytics</strong> (Google LLC, USA) &mdash; report tecnici di arresti anomali, stack trace e breadcrumb diagnostici redatti non personali (non include mai titoli, descrizioni, foto, passphrase o token) utilizzati esclusivamente per individuare e correggere bug dell'app</li>
-      <li><strong>Supabase Storage</strong> (Supabase Inc., USA) &mdash; hosting dei file foto in un bucket <strong>privato</strong>. Gli upload sono autorizzati tramite Firebase Auth grazie all'integrazione third-party-auth di Supabase: ogni utente può solo leggere/scrivere/cancellare oggetti nella propria cartella (<code>users/{tuo-firebase-uid}/</code>) tramite policy Row-Level Security. Le foto vengono cifrate end-to-end sul tuo dispositivo <strong>prima</strong> dell'upload (i byte cifrati sono caricati come <code>application/octet-stream</code>; Supabase non vede mai una foto decifrabile). I metadati EXIF (GPS, seriale fotocamera) vengono rimossi prima della cifratura. L'accesso alle foto avviene solo tramite signed URL a breve durata (TTL 1 ora) — non esiste alcun link pubblico permanente. Privacy policy di Supabase: <a href="https://supabase.com/privacy" target="_blank">https://supabase.com/privacy</a>. I trasferimenti transatlantici sono regolati da Clausole Contrattuali Standard (SCC).</li>
-      <li><strong>Google Sign-In</strong> (Google LLC, USA) &mdash; metodo di accesso opzionale</li>
-    </ul>
-    <p>L'informativa sulla privacy di Google si applica a Firebase e Google Sign-In: <a href="https://policies.google.com/privacy" target="_blank">https://policies.google.com/privacy</a></p>
-
-    <h3>3.3 Trasferimenti internazionali di dati (utenti UE)</h3>
-    <p>Firebase &egrave; gestito da Google LLC, con sede negli Stati Uniti. I tuoi dati potrebbero essere trasferiti e archiviati su server al di fuori dello Spazio Economico Europeo (SEE). Questi trasferimenti sono regolati dalle <strong>Clausole Contrattuali Standard (SCC)</strong> approvate dalla Commissione Europea. Se abiliti la crittografia E2E, i tuoi dati vengono crittografati prima del trasferimento, quindi Google non pu&ograve; accedere al loro contenuto indipendentemente dalla posizione del server.</p>
-    <p>Per ulteriori informazioni sui meccanismi di trasferimento dati di Google, vedi: <a href="https://policies.google.com/privacy" target="_blank">https://policies.google.com/privacy</a></p>
-
-    <h3>Modalit&agrave; ospite</h3>
-    <p>Puoi usare l'app senza creare un account. In modalit&agrave; ospite, viene creata una sessione anonima Firebase con un identificatore casuale. I tuoi dati (ricordi, foto, impostazioni) vengono sincronizzati su Firebase sotto questo identificatore anonimo. Ti viene offerta l'opzione di impostare una password di backup per crittografare i tuoi dati, anche in modalit&agrave; ospite. Se non crei un account, i tuoi dati non possono essere recuperati su un dispositivo diverso.</p>
-
-    <h3>3.4 Base giuridica del trattamento (GDPR Articolo 6)</h3>
+    <h3>3.1 Fornitori tecnici di terze parti (Sub-responsabili del trattamento)</h3>
     <table>
-      <tr><th>Attivit&agrave; di trattamento</th><th>Base giuridica</th></tr>
-      <tr><td>Creazione account e autenticazione</td><td>Esecuzione del contratto (necessario per fornire il servizio)</td></tr>
-      <tr><td>Sincronizzazione cloud di ricordi, foto, impostazioni</td><td>Consenso (scegli tu di creare un account e sincronizzare)</td></tr>
-      <tr><td>Raccolta feedback (con userId/email)</td><td>Interesse legittimo (per migliorare l'app e rispondere agli utenti)</td></tr>
-      <tr><td>Anonimizzazione feedback su eliminazione account</td><td>Obbligo legale (GDPR diritto alla cancellazione)</td></tr>
-      <tr><td>Archiviazione progressi di gioco</td><td>Esecuzione del contratto (funzionalit&agrave; core dell'app)</td></tr>
+      <tr><th>Fornitore</th><th>Servizi utilizzati</th><th>Localizzazione e garanzie</th></tr>
+      <tr><td><strong>Google LLC</strong> (USA)</td><td><strong>Firebase Authentication</strong>, <strong>Google Sign-In</strong>, <strong>Cloud Firestore</strong> (metadati, impostazioni, feedback, <code>diagnostic_logs</code> in sola scrittura), <strong>Firebase Crashlytics</strong> (report crash redatti)</td><td>Database primario Cloud Firestore ospitato nell'<strong>Unione Europea (multi-region <code>eur3</code>)</strong>. Autenticazione, Google Sign-In e Crashlytics possono essere trattati globalmente/USA in conformit&agrave; all'<strong>EU-US Data Privacy Framework (DPF)</strong> e alle <strong>Clausole Contrattuali Standard (SCC)</strong>. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy Google</a></td></tr>
+      <tr><td><strong>Google ML Kit</strong> (Google LLC)</td><td><strong>Subject Segmentation</strong> (solo Android) per l'effetto opzionale di parallasse 2.5D nei Video Recap</td><td>L'elaborazione delle foto avviene <strong>100% sul dispositivo</strong> tramite Google Play Services; nessuna immagine lascia il telefono. Google Play Services pu&ograve; raccogliere metriche aggregate/diagnostiche sull'API secondo i <a href="https://developers.google.com/ml-kit/terms" target="_blank" rel="noopener">Termini Google ML Kit</a>.</td></tr>
+      <tr><td><strong>Supabase Inc.</strong> (USA)</td><td><strong>Supabase Storage</strong> (bucket privato <code>memories</code> per blob foto/audio cifrati E2E protetti da Firebase JWT + Row-Level Security; bucket privato <code>feedback-attachments</code> per eventuali screenshot/clip feedback in chiaro), <strong>Edge Functions</strong> (<code>sync-firebase-role</code>, <code>submit-feedback</code>, <code>delete-user-data</code>), <strong>PostgreSQL</strong> (tabella anti-abuso <code>public.feedback_submissions</code>)</td><td>Database PostgreSQL e bucket Storage ospitati nell'<strong>Unione Europea (<code>eu-west-1</code>, Irlanda)</strong>. Le Edge Functions operano sulla rete edge globale di Supabase; eventuali trasferimenti extra-UE sono regolati da <strong>SCC</strong>. I media in <code>memories</code> sono accessibili solo via RLS o signed URL validi 1 ora. <a href="https://supabase.com/privacy" target="_blank" rel="noopener">Privacy Policy Supabase</a></td></tr>
+      <tr><td><strong>Resend Inc.</strong> (USA)</td><td>Invio email transazionali (<code>api.resend.com</code>) attivato esclusivamente quando invii un feedback dall'app, per notificare lo sviluppatore</td><td>Elabora il testo del feedback, l'email utente (se connesso), l'UID Firebase, info generiche del dispositivo e link firmati validi 7 giorni agli eventuali allegati. Trasferimenti regolati da <strong>SCC</strong>. <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener">Privacy Policy Resend</a></td></tr>
+    </table>
+
+    <h3>3.2 Importazione Automatica Foto opzionale (Auto-Import)</h3>
+    <p>Se attivi esplicitamente l'<em>Importazione Automatica</em> nelle Impostazioni concedendo l'accesso alla galleria, un processo locale in background (Android <code>WorkManager</code> / iOS <code>BGTaskScheduler</code>) conta quante foto hai scattato oggi per proportele nel promemoria serale. La scansione avviene <strong>100% sul dispositivo</strong> senza lettura della posizione (<code>mediaLocation: false</code>): nessuna foto viene mai caricata finch&eacute; non salvi il ricordo con E2E e Premium attivi.</p>
+
+    <h3>3.3 Basi giuridiche del trattamento (Art. 6 GDPR)</h3>
+    <table>
+      <tr><th>Attivit&agrave; di trattamento</th><th>Base giuridica (GDPR)</th></tr>
+      <tr><td>Creazione account, autenticazione, sessione ospite e funzionalit&agrave; core del diario (ricordi, note vocali, album, to-do, Capsule del Tempo, profili compagni, progressi di gioco, codici promo)</td><td><strong>Esecuzione del contratto</strong> — Art. 6(1)(b) (necessario per fornire il servizio richiesto)</td></tr>
+      <tr><td>Sincronizzazione cloud e backup cifrato E2E tra dispositivi</td><td><strong>Esecuzione del contratto</strong> — Art. 6(1)(b) (servizio di sync richiesto dall'utente; il backup media E2E si attiva solo su impostazione esplicita della passphrase)</td></tr>
+      <tr><td>Raccolta feedback, allegati opzionali, registro anti-abuso e notifica email via Resend</td><td><strong>Esecuzione del contratto / Interesse legittimo</strong> — Art. 6(1)(b) e Art. 6(1)(f) (gestire segnalazioni/supporto, prevenire abusi e migliorare l'app)</td></tr>
+      <tr><td>Log diagnostici e crash tecnici (Crashlytics e Firestore <code>diagnostic_logs</code>) e metadati tecnici <code>users/{uid}</code></td><td><strong>Interesse legittimo</strong> — Art. 6(1)(f) (garantire stabilit&agrave;, sicurezza e affidabilit&agrave; del sync, con redazione PII e nessun contenuto del diario; attivato solo dopo l'onboarding)</td></tr>
+      <tr><td>Eliminazione account, cancellazione dati cloud e anonimizzazione feedback</td><td><strong>Obbligo legale</strong> — Art. 6(1)(c) (adempimento del diritto alla cancellazione ex Art. 17 GDPR)</td></tr>
     </table>
 
     <h2>4. Condivisione dei dati</h2>
-    <p><strong>Non</strong> vendiamo né cediamo i tuoi dati personali. Gli unici terzi che ricevono dati sono i fornitori di servizi tecnici elencati nella Sezione 3 (Google Firebase, Supabase e Google Sign-In).</p>
-    <p><strong>L'accesso dello sviluppatore dipende dalla tua scelta di crittografia:</strong></p>
-    <ul>
-      <li><strong>Con crittografia abilitata:</strong> Nemmeno lo sviluppatore può leggere i tuoi dati sensibili. Google archivia solo testo cifrato, che è privo di significato senza la tua password di backup.</li>
-      <li><strong>Senza crittografia:</strong> Lo sviluppatore può accedere ai tuoi dati su Firebase se necessario (ad es. per il recupero account, richieste di supporto o applicazione delle politiche).</li>
-    </ul>
-    <p><strong>Feedback:</strong> I messaggi di feedback includono il tuo ID utente, indirizzo email (se connesso), versione dell'app e dati generici del dispositivo (marca, modello hardware, versione OS &mdash; nessun identificativo univoco) così che lo sviluppatore possa diagnosticare il problema e ricontattarti se necessario. Quando elimini il tuo account, tutti i feedback vengono anonimizzati (ID utente e email vengono rimossi).</p>
+    <p><strong>Non</strong> vendiamo, affittiamo n&eacute; cediamo i tuoi dati personali. I dati vengono trasmessi esclusivamente ai fornitori tecnici elencati nella Sezione 3.1 per erogare il servizio. Quando utilizzi la funzione di condivisione dell'app (Cartoline, Polaroid, Video Recap, export GDPR o file log locali), sei tu a scegliere l'app destinataria tramite il foglio di condivisione del sistema operativo.</p>
 
-    <h2>5. Conservazione dei dati</h2>
+    <h2>5. Conservazione dei dati ed Eliminazione</h2>
     <table>
       <tr><th>Tipo di dato</th><th>Periodo di conservazione</th><th>Metodo di cancellazione</th></tr>
-      <tr><td>Metadati ricordi (Firestore)</td><td>Fino alla cancellazione del ricordo o dell'account</td><td>Cancellazione immediata da Cloud Firestore</td></tr>
-      <tr><td>Blob cifrati di foto e note vocali (Supabase Storage)</td><td>Fino alla cancellazione del ricordo o dell'account</td><td>Cancellazione immediata tramite chiamata di delete protetta da Row-Level Security: quando elimini un ricordo o l'account, ogni blob media cifrato nella tua cartella viene rimosso prima dell'eliminazione dell'account di autenticazione.</td></tr>
-      <tr><td>Metadati tecnici d'uso (<code>users/{uid}</code>)</td><td>Fino all'eliminazione dell'account</td><td>Cancellazione immediata da Cloud Firestore</td></tr>
-      <tr><td>Log diagnostici e crash tecnici (Crashlytics / <code>diagnostic_logs</code>)</td><td>Conservati temporaneamente per la diagnosi dei bug (fino a 90 giorni su Crashlytics; pulizia periodica su Firestore)</td><td>Contengono solo stack trace/errori tecnici redatti (nessun contenuto del diario); rimossi periodicamente</td></tr>
-      <tr><td>Ricordi e foto (locale)</td><td>Fino alla cancellazione, logout, disinstallazione o pulizia dati dell'app</td><td>Rimossi dall'archivio del dispositivo</td></tr>
-      <tr><td>Dati account (email, UID)</td><td>Fino all'eliminazione dell'account</td><td>Cancellazione immediata da Firebase Authentication</td></tr>
-      <tr><td>Progressi di gioco</td><td>Fino all'eliminazione dell'account</td><td>Cancellazione immediata da Firestore</td></tr>
-      <tr><td>Feedback (con ID utente)</td><td>Conservati a tempo indeterminato; anonimizzati immediatamente all'eliminazione dell'account</td><td>ID utente e email impostati a null; contenuto del messaggio conservato</td></tr>
-      <tr><td>Metadati crittografia (salt, token)</td><td>Fino all'eliminazione dell'account</td><td>Eliminati con i dati dell'account</td></tr>
+      <tr><td>Metadati ricordi, album, to-do, Capsule del Tempo, compleanno, profili compagni, progressi, preferenze, <code>users/{uid}</code> (Firestore)</td><td>Fino alla cancellazione del singolo elemento o dell'account</td><td>Cancellazione immediata da Cloud Firestore</td></tr>
+      <tr><td>Blob cifrati di foto e note vocali (Supabase Storage <code>memories</code>)</td><td>Fino alla cancellazione del ricordo o dell'account</td><td>Cancellazione immediata via API protetta da RLS: eliminando un ricordo vengono rimossi foto principale, foto extra e nota vocale; eliminando l'account viene svuotata l'intera cartella utente prima di rimuovere l'account Auth</td></tr>
+      <tr><td>Credenziali account (Firebase Auth)</td><td>Fino all'eliminazione dell'account</td><td>Cancellazione immediata da Firebase Authentication previa ri-autenticazione</td></tr>
+      <tr><td>Messaggi feedback (Firestore <code>feedback</code>)</td><td>Fino a 24 mesi con identificativi utente, oppure anonimizzati immediatamente all'eliminazione dell'account</td><td>All'eliminazione dell'account, <code>userId</code> e <code>userEmail</code> vengono subito impostati a <code>null</code>; il testo anonimo pu&ograve; restare come storico prodotto</td></tr>
+      <tr><td>Allegati feedback (Supabase Storage <code>feedback-attachments</code>) e registro anti-abuso (<code>public.feedback_submissions</code>)</td><td>Fino a 12 mesi per la gestione del supporto, oppure eliminati immediatamente all'eliminazione dell'account</td><td>Cancellazione immediata lato server tramite la Edge Function autenticata <code>delete-user-data</code> all'eliminazione dell'account (o su richiesta email)</td></tr>
+      <tr><td>Log diagnostici e crash tecnici (Crashlytics / Firestore <code>diagnostic_logs</code>)</td><td>Fino a 90 giorni (retention automatica 90 giorni su Crashlytics; pulizia periodica su Firestore)</td><td>Contengono solo tracce tecniche redatte (nessun contenuto del diario); rimossi entro 90 giorni</td></tr>
+      <tr><td>UID riscatto codici promo (<code>promo_codes/{code}.usedBy</code>)</td><td>Durata della campagna promo per prevenire riscatti duplicati</td><td>Solo UID pseudo-casuale Firebase, scollegato da qualsiasi identit&agrave; personale dopo la cancellazione dell'account Auth</td></tr>
+      <tr><td>Ricordi, foto, note vocali, cache widget e log locali</td><td>Fino a cancellazione manuale, logout, eliminazione account, pulizia dati o disinstallazione</td><td>Rimossi dal dispositivo al logout/eliminazione account o alla disinstallazione</td></tr>
     </table>
-    <p>Quando elimini il tuo account, ogni blob foto cifrato nella tua cartella Supabase Storage viene cancellato per primo (usando il tuo token Firebase per autorizzare la delete via RLS), poi tutti i documenti Firestore e il record di Firebase Authentication vengono rimossi. Eventuali blob residui sul legacy Cloudinary diventano orfani (illeggibili senza la tua passphrase) e vengono eliminati tramite la pulizia backend periodica. Questa azione &egrave; irreversibile.</p>
+    <p><strong>Come eliminare il tuo account:</strong> Puoi eliminare account e dati cloud istantaneamente dall'app (<em>Impostazioni → Account / I tuoi dati → Elimina account</em>) oppure inviare una richiesta senza reinstallare l'app seguendo la nostra <a href="https://albertobissaccodev.github.io/mydailymemoryprivacypolicy.github.io/delete-account/">Guida all'Eliminazione Account</a>.</p>
 
     <h2>6. I tuoi diritti</h2>
-    <p>Hai il diritto di:</p>
+    <p>Ai sensi del GDPR (Regolamento UE 2016/679) e della normativa applicabile hai il diritto di:</p>
     <ul>
-      <li><strong>Accedere</strong> ai tuoi dati &mdash; tutti i tuoi dati sono visibili nell'app; puoi anche esportare tutti i tuoi dati tramite il pulsante "Esporta i miei dati (GDPR)" nelle Impostazioni</li>
-      <li><strong>Cancellare</strong> i tuoi dati &mdash; usa "Elimina account" nelle Impostazioni per rimuovere tutti i dati dal cloud (Firestore, Authentication, più la pulizia programmata di Cloudinary descritta nella Sezione 5)</li>
-      <li><strong>Rettificare</strong> i tuoi dati &mdash; modifica o elimina qualsiasi ricordo in qualsiasi momento</li>
-      <li><strong>Portabilit&agrave; dei dati</strong> &mdash; esporta i tuoi dati in un formato standard tramite la funzione di esportazione nell'app</li>
-      <li><strong>Revocare il consenso</strong> &mdash; disconnettiti per interrompere la sincronizzazione cloud; disinstalla per rimuovere tutti i dati locali</li>
-      <li><strong>Opporti al trattamento</strong> &mdash; contattaci per opporti ad attivit&agrave; di trattamento specifiche</li>
+      <li><strong>Accedere</strong> ai tuoi dati (Art. 15) — visibili nell'app ed esportabili in formato JSON completo tramite <em>"Esporta i miei dati (GDPR)"</em> nelle impostazioni Account</li>
+      <li><strong>Rettificare</strong> dati inesatti (Art. 16) — modifica ricordi, album, to-do o profilo in qualsiasi momento (scrivici via email se desideri reimpostare il compleanno bloccato)</li>
+      <li><strong>Cancellare</strong> i tuoi dati (Art. 17) — usa <em>"Elimina account"</em> nell'app o richiedi la cancellazione tramite la pagina <a href="https://albertobissaccodev.github.io/mydailymemoryprivacypolicy.github.io/delete-account/">Eliminazione Account</a></li>
+      <li><strong>Limitare il trattamento</strong> (Art. 18) — contattaci per richiedere la limitazione del trattamento nei casi previsti dalla legge</li>
+      <li><strong>Portabilit&agrave; dei dati</strong> (Art. 20) — esporta i tuoi dati strutturati in formato JSON standard direttamente dall'app</li>
+      <li><strong>Opporti al trattamento</strong> (Art. 21) — opporti ai trattamenti basati sul legittimo interesse (es. log diagnostici o gestione feedback) scrivendoci via email</li>
+      <li><strong>Revocare il consenso</strong> (Art. 7(3)) — revoca i permessi opzionali dalle impostazioni di sistema, effettua il logout o elimina l'account in qualsiasi momento</li>
+    </ul>
+    <p><strong>Assenza di processi decisionali automatizzati o profilazione (Art. 22 GDPR):</strong> MyDailyMemory non effettua profilazione n&eacute; decisioni automatizzate con effetti giuridici o analogamente significativi sull'utente.</p>
+
+    <h3>6.1 Autorit&agrave; di controllo (UE / Italia)</h3>
+    <p>Se ritieni che il trattamento dei tuoi dati violi il GDPR, hai il diritto di proporre reclamo all'autorit&agrave; di controllo competente:</p>
+    <ul>
+      <li><strong>Italia:</strong> Garante per la Protezione dei Dati Personali — <a href="https://www.gpdp.it" target="_blank" rel="noopener">www.gpdp.it</a></li>
+      <li><strong>Altri Paesi UE/SEE:</strong> <a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en" target="_blank" rel="noopener">Elenco Autorit&agrave; EDPB</a></li>
     </ul>
 
-    <h3>6.1 Per utenti UE (GDPR)</h3>
-    <p>In base al Regolamento Generale sulla Protezione dei Dati (UE) 2016/679, hai il diritto di presentare un reclamo alla tua autorit&agrave; nazionale di controllo della protezione dei dati se ritieni che i tuoi dati siano stati trattati illecitamente.</p>
-    <ul>
-      <li><strong>Italia:</strong> Garante per la Protezione dei Dati Personali &mdash; <a href="https://www.gpdp.it" target="_blank">www.gpdp.it</a></li>
-    </ul>
-    <p>Per un elenco di tutte le autorit&agrave; di controllo UE, visita: <a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en" target="_blank">European Data Protection Board</a></p>
-
-    <h3>6.2 Per utenti California (CCPA)</h3>
-    <p>In base al California Consumer Privacy Act, hai il diritto di sapere quali informazioni personali vengono raccolte, richiedere la cancellazione e rinunciare alla "vendita" delle informazioni personali. <strong>Non vendiamo le tue informazioni personali.</strong> Per esercitare i tuoi diritti, contattaci all'email indicata sotto.</p>
+    <h3>6.2 Utenti residenti in California (CCPA / CPRA)</h3>
+    <p>Ai sensi del California Consumer Privacy Act (CCPA/CPRA), i residenti in California hanno diritto di conoscere i dati raccolti, richiederne la cancellazione o la rettifica, opporsi alla vendita/condivisione e non subire discriminazioni per l'esercizio dei propri diritti. <strong>Non vendiamo n&eacute; condividiamo dati personali per pubblicit&agrave; comportamentale.</strong> Scrivici a <a href="mailto:alberto.bissacco.dev@gmail.com">alberto.bissacco.dev@gmail.com</a>.</p>
 
     <h2>7. Sicurezza dei dati</h2>
-    <p><strong>Crittografia a riposo (conoscenza zero):</strong></p>
     <ul>
-      <li>I dati sensibili (byte delle foto, titoli, descrizioni, umore, sticker, scelta cornice, data di nascita) vengono crittografati sul tuo dispositivo utilizzando <strong>AES-256-GCM</strong> (crittografia autenticata con tag a 128 bit) prima di lasciare il tuo telefono. I metadati EXIF delle foto (GPS, seriale fotocamera, timestamp originale) vengono rimossi prima della cifratura.</li>
-      <li>La chiave di crittografia viene derivata dalla tua password di backup utilizzando PBKDF2-HMAC-SHA256 con 100.000 iterazioni e salt casuale a 256 bit per utente, rendendo gli attacchi brute-force computazionalmente non fattibili per password sufficientemente lunghe</li>
-      <li>La chiave non lascia mai il tuo dispositivo. È cachata solo nello store sicuro della piattaforma (Android Keystore / iOS Keychain) e viene cancellata al sign-out</li>
-      <li>Anche se qualcuno ottenesse accesso a Firebase o Cloudinary, vedrebbe solo blob crittografati senza alcun modo per decifrarli senza la tua password di backup</li>
-    </ul>
-    <p><strong>Crittografia in transito:</strong></p>
-    <ul>
-      <li>Tutte le comunicazioni con Firebase sono crittografate tramite HTTPS (TLS 1.2+, garantito da Google)</li>
-    </ul>
-    <p><strong>Misure di sicurezza aggiuntive:</strong></p>
-    <ul>
-      <li>I dati cloud sono conservati sull'infrastruttura Google con sicurezza di livello industriale</li>
-      <li>I backup dell'app su Google Cloud (Android Auto Backup / Google Drive) sono disabilitati per prevenire esposizioni involontarie. Il trasferimento diretto da dispositivo a dispositivo &mdash; la procedura Android che copia app e dati quando configuri un telefono nuovo &mdash; &egrave; invece supportato, cos&igrave; i tuoi ricordi ti seguono quando cambi dispositivo. Quei dati viaggiano solo tra i tuoi due dispositivi e non raggiungono mai i nostri server n&eacute; quelli di Google. La chiave di crittografia in cache &egrave; volutamente esclusa dal trasferimento: sul nuovo dispositivo ti verr&agrave; quindi richiesta di nuovo la password di backup.</li>
-      <li>Le build di rilascio utilizzano l'offuscamento del codice per proteggere dal reverse engineering</li>
-      <li>Le regole di sicurezza Firebase impediscono l'accesso non autorizzato ai dati dell'utente</li>
+      <li><strong>Crittografia a riposo (conoscenza zero):</strong> AES-256-GCM (tag a 128 bit) con PBKDF2-HMAC-SHA256 (600.000 iterazioni, salt casuale a 256 bit per utente). I metadati EXIF (GPS, seriale fotocamera, timestamp) sono rimossi prima della cifratura e dell'upload.</li>
+      <li><strong>Crittografia in transito:</strong> Tutte le comunicazioni con Firebase, Supabase e Resend avvengono tramite HTTPS (TLS 1.2+). Su Android il traffico HTTP in chiaro &egrave; disabilitato a livello di sistema (<code>cleartextTrafficPermitted="false"</code>) e le build release si fidano solo delle CA di sistema.</li>
+      <li><strong>Isolamento chiave e auto-blocco:</strong> La chiave derivata resta esclusivamente in Android Keystore / iOS Keychain, viene azzerata dalla RAM dopo inattivit&agrave; in background e cancellata al logout.</li>
+      <li><strong>Backup e trasferimento dispositivo:</strong> Il backup automatico cloud su Google Drive (Android Auto Backup) &egrave; disabilitato per evitare copie non cifrate. Il trasferimento diretto dispositivo-a-dispositivo (D2D) &egrave; supportato escludendo volutamente la chiave E2E in cache, cos&igrave; sul nuovo telefono ti viene richiesta nuovamente la password di backup.</li>
+      <li><strong>Controlli di accesso e hardening:</strong> Regole di sicurezza Firebase per utente, policy Supabase Row-Level Security, verifica server-side dei JWT RS256 Firebase nelle Edge Functions e offuscamento del codice nelle build release.</li>
     </ul>
 
     <h2>8. Privacy dei minori</h2>
-    <p><strong>Fuori dall'UE:</strong> MyDailyMemory non &egrave; destinata a minori di 13 anni. Non raccogliamo consapevolmente informazioni personali da minori di 13 anni.</p>
-    <p><strong>Nell'Unione Europea:</strong> MyDailyMemory non &egrave; destinata a minori di 16 anni (o l'et&agrave; del consenso digitale nel tuo Paese, se inferiore, come consentito dall'Art. 8 GDPR). L'app richiede agli utenti di confermare di avere almeno 13 anni durante la creazione dell'account.</p>
-    <p>Se sei un genitore o tutore e ritieni che tuo figlio ci abbia fornito dati personali, contattaci e li elimineremo tempestivamente.</p>
+    <p><strong>Nell'Unione Europea / SEE:</strong> MyDailyMemory non &egrave; destinata a minori di <strong>16 anni</strong>, oppure all'et&agrave; minima del consenso digitale prevista dalla legge nazionale applicabile se inferiore (in <strong>Italia 14 anni</strong> ai sensi dell'Art. 2-quinquies del D.Lgs. 196/2003), e mai al di sotto dei 13 anni.</p>
+    <p><strong>Fuori dall'Unione Europea / SEE:</strong> MyDailyMemory non &egrave; destinata a minori di <strong>13 anni</strong> (in conformit&agrave; al COPPA e normative equivalenti).</p>
+    <p>L'app richiede la conferma dell'et&agrave; durante l'onboarding e la creazione dell'account, e applica controlli di et&agrave; minima all'inserimento del compleanno. Non raccogliamo consapevolmente dati di minori al di sotto della soglia applicabile. Se sei un genitore o tutore e ritieni che tuo figlio ci abbia fornito dati personali, scrivi a <a href="mailto:alberto.bissacco.dev@gmail.com">alberto.bissacco.dev@gmail.com</a> e li elimineremo tempestivamente.</p>
 
     <h2>9. Permessi utilizzati</h2>
     <table>
       <tr><th>Permesso</th><th>Motivo</th></tr>
-      <tr><td>Fotocamera</td><td>Scattare foto per i tuoi ricordi (opzionale)</td></tr>
-      <tr><td>Microfono (<code>RECORD_AUDIO</code>)</td><td>Registrare brevi note vocali o audio ambiente opzionali (fino a 30 secondi) allegati ai tuoi ricordi</td></tr>
-      <tr><td>Biometria (<code>USE_BIOMETRIC</code>)</td><td>Blocco Diario opzionale tramite Android BiometricPrompt (impronta, volto o PIN di sistema). Gestito interamente dal sistema operativo; l'app non accede mai ai dati biometrici.</td></tr>
-      <tr><td>Libreria foto / Lettura immagini</td><td>Selezionare foto esistenti per i tuoi ricordi</td></tr>
-      <tr><td>Notifiche</td><td>Inviare promemoria giornalieri all'orario preferito</td></tr>
-      <tr><td>Schedule exact alarm / Use exact alarm</td><td>Recapitare i promemoria all'orario esatto scelto, anche in modalità a basso consumo (solo Android)</td></tr>
-      <tr><td>Receive boot completed</td><td>Ripristinare i promemoria pianificati dopo un riavvio del dispositivo (solo Android)</td></tr>
+      <tr><td>Fotocamera</td><td>Scattare foto per i tuoi ricordi giornalieri (opzionale)</td></tr>
+      <tr><td>Microfono (<code>RECORD_AUDIO</code> / <code>NSMicrophoneUsageDescription</code>)</td><td>Registrare note vocali / clip audio opzionali (fino a 30s) e usare la dettatura vocale sul dispositivo (opzionale)</td></tr>
+      <tr><td>Riconoscimento vocale (<code>NSSpeechRecognitionUsageDescription</code> / OS recognizer)</td><td>Dettatura vocale strettamente sul dispositivo per note dei ricordi e Capsule del Tempo; nessun audio viene inviato a server esterni (opzionale)</td></tr>
+      <tr><td>Biometria (<code>USE_BIOMETRIC</code> / <code>NSFaceIDUsageDescription</code>)</td><td>Blocco Diario opzionale tramite Android BiometricPrompt o iOS Face ID / Touch ID / codice dispositivo; gestito interamente dal sistema operativo</td></tr>
+      <tr><td>Libreria foto — Lettura e Salvataggio (<code>READ_MEDIA_IMAGES</code> / <code>WRITE_EXTERNAL_STORAGE</code> &le; Android 10 / Galleria iOS)</td><td>Selezionare foto esistenti, controllo locale opzionale Auto-Import e salvataggio in galleria di cartoline/video recap (opzionale)</td></tr>
+      <tr><td>Notifiche</td><td>Inviare promemoria giornalieri, countdown serali, ricordi passati e sblocchi Capsule del Tempo (opzionale)</td></tr>
+      <tr><td>Allarmi esatti (<code>SCHEDULE_EXACT_ALARM</code>, Android)</td><td>Recapitare i promemoria all'orario esatto scelto anche in modalit&agrave; risparmio energetico (opzionale; fallback inesatto se negato)</td></tr>
+      <tr><td>Avvio dispositivo (<code>RECEIVE_BOOT_COMPLETED</code>, Android)</td><td>Ripristinare i promemoria locali pianificati dopo il riavvio del telefono</td></tr>
+      <tr><td>Attivit&agrave; in background (<code>WorkManager</code> / iOS <code>BGTaskScheduler</code>)</td><td>Eseguire il conteggio locale opzionale delle foto di oggi (Auto-Import) prima del promemoria serale</td></tr>
       <tr><td>Vibrazione</td><td>Feedback aptico sulle interazioni</td></tr>
-      <tr><td>Internet / Stato rete</td><td>Sincronizzazione cloud e backup cifrato di foto e note vocali</td></tr>
+      <tr><td>Internet / Stato rete</td><td>Autenticazione, sincronizzazione cloud, backup media cifrato, configurazione saldi virtuali, invio feedback e diagnostica crash</td></tr>
     </table>
-    <p>Tutti i permessi legati ai contenuti utente (Fotocamera, Microfono, Biometria, Libreria foto, Notifiche) sono opzionali. L'app funziona anche senza concederli, con funzionalit&agrave; ridotte.</p>
 
-    <h2>10. Cookie e tecnologie di tracciamento</h2>
-    <p>MyDailyMemory &egrave; un'applicazione mobile e <strong>non</strong> utilizza cookie HTTP. Utilizziamo i seguenti meccanismi di archiviazione locale:</p>
+    <h2>10. Archiviazione locale e tecnologie di tracciamento</h2>
+    <p>MyDailyMemory &egrave; un'app mobile nativa e <strong>non</strong> utilizza cookie HTTP n&eacute; tracker pubblicitari. Utilizza:</p>
     <ul>
-      <li><strong>SharedPreferences:</strong> Archiviazione locale chiave-valore per le impostazioni dell'app, i progressi di gioco e le preferenze utente. Questi dati restano sul tuo dispositivo.</li>
-      <li><strong>Flutter Secure Storage:</strong> Archiviazione locale crittografata per la chiave di crittografia derivata dalla tua password di backup. Questi dati restano sul tuo dispositivo.</li>
-      <li><strong>Servizi Firebase:</strong> Archiviazione cloud come descritto nella Sezione 3. Firebase pu&ograve; utilizzare i propri meccanismi interni per la gestione delle sessioni.</li>
+      <li><strong>SharedPreferences / UserDefaults:</strong> Preferenze locali, progressi in-app e metadati dei ricordi cifrati (<code>enc:</code>) quando E2E &egrave; attiva.</li>
+      <li><strong>Flutter Secure Storage (Android Keystore / iOS Keychain):</strong> Cache locale protetta da hardware per la chiave E2E derivata.</li>
+      <li><strong>Archivio privato dell'app:</strong> Foto locali, note vocali, file di log tecnico a rotazione (max 200 KB) e file temporanei di esportazione/video recap.</li>
+      <li><strong>Token di sessione Firebase e Supabase:</strong> Token tecnici strettamente necessari per la sincronizzazione autenticata.</li>
     </ul>
-    <p><strong>Non</strong> utilizziamo SDK di analytics, tracciamento, profilazione comportamentale o pubblicit&agrave; di terze parti.</p>
 
     <h2>11. Modifiche a questa informativa</h2>
-    <p>Potremmo aggiornare questa Informativa sulla Privacy di tanto in tanto. La data di "Ultimo aggiornamento" in alto riflettera la revisione pi&ugrave; recente. L'uso continuato dell'app dopo le modifiche costituisce accettazione dell'informativa aggiornata.</p>
+    <p>Potremmo aggiornare la presente Informativa per adeguarla a evoluzioni dell'app, dell'infrastruttura o della normativa. La data di "Ultimo aggiornamento" in alto indica la revisione pi&ugrave; recente. In caso di modifiche sostanziali, informeremo gli utenti con avviso evidente nell'app (raccogliendo un nuovo consenso ove richiesto dalla legge).</p>
 
     <h2>12. Titolare del trattamento e contatti</h2>
-    <p><strong>Titolare del trattamento:</strong> Alberto Bissacco (sviluppatore indipendente)</p>
-    <p><strong>Email:</strong> privacy@mydailymemory.app</p>
-    <p>Per qualsiasi domanda sulla privacy, richieste di accesso ai dati, richieste di cancellazione o preoccupazioni, contattaci all'email sopra indicata. Risponderemo entro 30 giorni come richiesto dal GDPR.</p>
+    <p><strong>Titolare del trattamento:</strong> Alberto Bissacco (sviluppatore indipendente, Italia)</p>
+    <p><strong>Email:</strong> <a href="mailto:alberto.bissacco.dev@gmail.com">alberto.bissacco.dev@gmail.com</a></p>
+    <p>Per qualsiasi domanda sulla privacy o per esercitare i tuoi diritti GDPR o CCPA/CPRA, scrivi all'indirizzo email sopra indicato. Risponderemo entro 30 giorni come previsto dall'Art. 12(3) del GDPR.</p>
 
   </div>
 
 </div>
 
 <div class="footer">
-  &copy; 2026 MyDailyMemory. All rights reserved.
+  &copy; 2026 Alberto Bissacco &mdash; MyDailyMemory. All rights reserved.
 </div>
 
 <script>
@@ -571,8 +524,11 @@
     document.querySelectorAll('.lang-switch button').forEach(el => el.classList.remove('active'));
     document.getElementById('lang-' + lang).classList.add('active');
     document.getElementById('btn-' + lang).classList.add('active');
+    document.getElementById('header-sub').textContent = lang === 'it' ? 'Informativa sulla Privacy' : 'Privacy Policy';
     document.documentElement.lang = lang;
   }
+  const userLang = (navigator.language || 'en').toLowerCase();
+  if (userLang.startsWith('it')) switchLang('it');
 </script>
 
 </body>

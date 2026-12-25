@@ -9,6 +9,7 @@
       --bg: #FDFBF7;
       --text: #3E2723;
       --accent: #F5A076;
+      --accent-dark: #D97757;
       --card: #FFFFFF;
       --muted: #8D6E63;
       --border: #E0D5CC;
@@ -28,7 +29,7 @@
       text-align: center;
     }
     .header h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
-    .header p { font-size: 14px; opacity: 0.9; }
+    .header p { font-size: 14px; opacity: 0.92; }
     .lang-switch {
       display: flex;
       justify-content: center;
@@ -37,7 +38,7 @@
     }
     .lang-switch button {
       background: rgba(255,255,255,0.2);
-      border: 1px solid rgba(255,255,255,0.4);
+      border: 1px solid rgba(255,255,255,0.45);
       color: white;
       padding: 6px 18px;
       border-radius: 20px;
@@ -48,13 +49,13 @@
     .lang-switch button.active,
     .lang-switch button:hover { background: rgba(255,255,255,0.4); }
     .content {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
       padding: 32px 24px 64px;
     }
     h2 {
       font-size: 20px;
-      color: var(--accent);
+      color: var(--accent-dark);
       margin-top: 32px;
       margin-bottom: 12px;
       padding-bottom: 6px;
@@ -64,6 +65,7 @@
     p, li { font-size: 15px; color: var(--text); margin-bottom: 8px; }
     ul { padding-left: 20px; margin-bottom: 12px; }
     li { margin-bottom: 4px; }
+    a { color: var(--accent-dark); }
     .highlight {
       background: var(--card);
       border: 1px solid var(--border);
@@ -71,7 +73,7 @@
       padding: 16px 20px;
       margin: 16px 0;
     }
-    .highlight strong { color: var(--accent); }
+    .highlight strong { color: var(--accent-dark); }
     .footer {
       text-align: center;
       padding: 24px;
@@ -81,6 +83,10 @@
     }
     .lang-en, .lang-it { display: none; }
     .lang-en.active, .lang-it.active { display: block; }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 22px; }
+      .content { padding: 24px 16px 48px; }
+    }
   </style>
 </head>
 <body>
@@ -98,155 +104,179 @@
 <!-- ══════════════════════════ ENGLISH ══════════════════════════ -->
 <div class="content lang-en active">
 
-  <p><strong>Last updated:</strong> April 5, 2026</p>
+  <p><strong>Last updated:</strong> December 25, 2026</p>
 
-  <h2>1. Acceptance of Terms</h2>
-  <p>By downloading, installing, or using MyDailyMemory ("the App"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, do not use the App.</p>
-  <p>These Terms apply to all users of the App, including anonymous (guest) users and registered account holders.</p>
+  <h2>1. Acceptance of Terms &amp; Service Provider</h2>
+  <p>MyDailyMemory ("the App") is provided by <strong>Alberto Bissacco</strong>, an independent software developer based in Italy ("we", "us", "our"; contact: <a href="mailto:alberto.bissacco.dev@gmail.com">alberto.bissacco.dev@gmail.com</a>).</p>
+  <p>By downloading, installing, or using the App, you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, please do not use the App. These Terms apply to all users, including guest (anonymous) users and registered account holders.</p>
 
   <h2>2. Description of Service</h2>
-  <p>MyDailyMemory is a personal journal app that allows you to capture, store, and revisit one photo per day along with optional text notes, mood tags, and other metadata. The App offers both a local-only (guest) mode and a cloud backup mode for registered users.</p>
+  <p>MyDailyMemory is a personal visual journal application that lets you capture and revisit daily memories with photos (including multiple photos per day with Premium), text notes, mood tags, custom labels, short voice notes, strictly on-device voice dictation, custom albums, a personal to-do list, sealed Time Capsules, local video recaps, shareable Polaroid/Postcard exports, virtual pet companions, and photo mini-games.</p>
+  <p>The App works offline-first on your device and supports optional cloud synchronization and zero-knowledge end-to-end (E2E) encrypted media backup via Google Firebase and Supabase.</p>
 
-  <h2>3. Eligibility</h2>
-  <p>You must be at least <strong>13 years old</strong> to use this App (or <strong>16 years old</strong> in EU countries where the age of digital consent is 16, as per GDPR Article 8). By using the App, you represent that you meet the applicable age requirement. If you are under 18, you represent that you have your parent or guardian's permission.</p>
-  <p>The App is not directed to children below the applicable minimum age. We do not knowingly collect personal data from children who do not meet the age requirement.</p>
+  <h2>3. Eligibility &amp; Age Requirements</h2>
+  <p>To use MyDailyMemory, you must meet the minimum age requirement applicable in your country:</p>
+  <ul>
+    <li><strong>European Union / EEA:</strong> at least <strong>16 years old</strong>, or the lower age of digital consent established by national law in your Member State (for example, <strong>14 years old in Italy</strong> under Art. 2-quinquies of Italian Legislative Decree 196/2003), and never under 13.</li>
+    <li><strong>Outside the EU / EEA:</strong> at least <strong>13 years old</strong> (in compliance with COPPA and equivalent laws).</li>
+  </ul>
+  <p>If you are under the age of legal majority in your jurisdiction (e.g., under 18), you represent that you have your parent or legal guardian's permission to use the App.</p>
 
-  <h2>4. User Account</h2>
-  <p>You may use the App as a guest without creating an account. Guest data is synced to Firebase under an anonymous identifier. You may optionally set a backup password to encrypt your data. Guest data cannot be recovered on a different device without an account.</p>
-  <p>To use full cloud backup features, you must create an account using Google Sign-In or email/password. You are responsible for maintaining the confidentiality of your account credentials.</p>
-  <p>You are responsible for all activity that occurs under your account.</p>
+  <h2>4. User Account &amp; Guest Mode</h2>
+  <p>You may use the App in <strong>Guest mode</strong> without registering an email or Google account. Once you complete onboarding, an anonymous Firebase session with a random identifier is created so your text metadata and in-app progress can sync under that anonymous session; you may optionally set an E2E backup passphrase even in Guest mode. Guest sessions cannot be recovered on a different device unless you later link an email/password or Google account.</p>
+  <p>To enable full cross-device recovery and account management, you may create a registered account via email/password or Google Sign-In. You are responsible for maintaining the confidentiality of your account credentials and your E2E backup passphrase, and for all activity occurring under your account.</p>
 
   <h2>5. User Content</h2>
-  <p>You retain full ownership of all content you create in the App, including photos, notes, and memories ("User Content").</p>
-  <p>By enabling cloud backup, you grant us a limited, non-exclusive, royalty-free license to store and transmit your User Content solely for the purpose of providing the backup service to you. We do not use your content for any other purpose.</p>
-  <p>You represent that your User Content does not violate any applicable laws or third-party rights.</p>
+  <p>You retain 100% ownership of all content you create, capture, record, or import in the App, including photos, voice notes, text notes, albums, to-dos, and Time Capsules ("User Content").</p>
+  <p>By using cloud synchronization or encrypted cloud backup, you grant us a limited, non-exclusive, royalty-free, revocable license to store, process, and transmit your User Content solely as necessary to provide the App's synchronization and backup features to you. We never use your User Content for advertising, AI training, or any other purpose.</p>
+  <p>You represent that your User Content does not violate applicable laws or third-party rights (including copyright and privacy rights of others).</p>
 
-  <h2>6. Acceptable Use</h2>
-  <p>You agree not to use the App to:</p>
+  <h2>6. App License, Intellectual Property &amp; Open-Source Software</h2>
+  <p>We grant you a personal, limited, non-exclusive, non-transferable, revocable license to install and use the App on compatible devices for personal, non-commercial use in accordance with these Terms.</p>
+  <p>All rights, title, and interest in the App's source code, visual design, themes, frames, custom shaders, companion illustrations, audio assets, and trademarks belong to Alberto Bissacco or their respective licensors. The App incorporates open-source software and assets (including Flutter/Dart, Twemoji licensed under CC-BY 4.0, Google Fonts under SIL OFL, and FFmpeg libraries under LGPL-3.0); full attributions and license notices are available inside the App under <em>Settings → Open Source Licenses</em>.</p>
+
+  <h2>7. Acceptable Use</h2>
+  <p>You agree not to:</p>
   <ul>
-    <li>Upload content that is illegal, harmful, or violates third-party rights</li>
-    <li>Attempt to reverse-engineer, decompile, or tamper with the App</li>
-    <li>Use the App in any way that could damage, disable, or impair our services</li>
-    <li>Share your account credentials with others</li>
-    <li>Circumvent any security measures of the App</li>
+    <li>Store or transmit unlawful, abusive, or infringing content, or content that violates third-party rights</li>
+    <li>Reverse-engineer, decompile, disassemble, or tamper with the App (except to the extent explicitly permitted by mandatory law, such as interoperability or LGPL-3.0 library relinking rights)</li>
+    <li>Abuse, overload, flood, or interfere with our backend services (Firebase, Supabase, or feedback endpoints)</li>
+    <li>Share your account credentials with others or attempt to bypass authentication, Row-Level Security, or rate-limit protections</li>
   </ul>
 
-  <h2>7. In-App Purchases and Premium Features</h2>
-  <p>The App offers optional premium features available through in-app purchases ("Premium"). Premium subscriptions are processed through the Apple App Store or Google Play Store.</p>
-  <p>All purchases are final and non-refundable except as required by applicable law or the policies of the respective app store. Subscription renewals can be managed through your App Store or Google Play account settings.</p>
-  <p>Virtual currency ("coins") earned or purchased within the App has no real-world monetary value and cannot be exchanged for cash.</p>
+  <h2>8. Free Access, Premium Features &amp; Virtual Currency</h2>
+  <p>The current version of MyDailyMemory is completely <strong>free to use</strong>, with <strong>no advertisements</strong>, <strong>no real-money in-app purchases</strong>, and <strong>no paid subscriptions</strong>.</p>
+  <p>Optional enhanced features ("Premium", including multi-photo days, E2E-encrypted cloud backup of photos and voice notes, and additional recap styles) can be unlocked permanently at no cost through in-app engagement milestones or valid promo codes.</p>
+  <p>Virtual coins earned inside the App have <strong>no real-world monetary value</strong>, cannot be purchased with or exchanged for real money, and are non-transferable.</p>
 
-  <h2>8. Privacy</h2>
-  <p>Your use of the App is also governed by our <a href="privacy-policy.html" style="color: var(--accent);">Privacy Policy</a>, which is incorporated into these Terms by reference. Please read it carefully.</p>
-  <p>If you enable cloud backup, your personal data (photos, notes, metadata) is transmitted and stored using Firebase (Google LLC) services. If you set a backup password, your data is encrypted end-to-end and cannot be accessed by us.</p>
+  <h2>9. Privacy &amp; End-to-End Encryption</h2>
+  <p>Your use of the App is also governed by our <a href="https://albertobissaccodev.github.io/mydailymemoryprivacypolicy.github.io/privacy-policy/">Privacy Policy</a>, which describes how your data is processed via Google Firebase (Firestore hosted in EU <code>eur3</code>), Supabase (hosted in EU <code>eu-west-1</code>), and Resend (for feedback email delivery).</p>
+  <p>Cloud backup of photos, voice notes, and Time Capsules requires enabling E2E encryption with your personal backup passphrase. Because E2E encryption is zero-knowledge, <strong>if you lose or forget your backup passphrase, neither we nor our service providers can recover your encrypted cloud data</strong>.</p>
 
-  <h2>9. Availability and Modifications</h2>
-  <p>We reserve the right to modify, suspend, or discontinue the App or any feature at any time, with or without notice. We are not liable for any such modification, suspension, or discontinuation.</p>
-  <p>We may update these Terms from time to time. Continued use of the App after changes constitutes acceptance of the updated Terms. We will notify users of material changes through the App.</p>
+  <h2>10. Service Availability &amp; Changes to These Terms</h2>
+  <p>We strive to keep the App reliable, but we may update, modify, or discontinue features over time. If we plan to discontinue cloud sync services permanently, we will provide reasonable advance notice inside the App so you can export your data.</p>
+  <p>We may update these Terms periodically. For material changes that negatively affect your rights, we will notify you in-app with reasonable advance notice (at least 15 days before they take effect), giving you the opportunity to export your data and delete your account if you do not agree. Continuing to use the App after the effective date of updated Terms constitutes acceptance of the new Terms.</p>
 
-  <h2>10. Termination</h2>
-  <p>You may stop using the App and delete your account at any time. Upon account deletion, all your cloud data — including Firestore documents, photos in Firebase Storage, and your Firebase Authentication record — is <strong>permanently and immediately removed</strong> from our servers. Feedback messages are anonymized (user ID and email removed). This action is irreversible.</p>
-  <p>We reserve the right to suspend or terminate accounts that violate these Terms.</p>
+  <h2>11. Termination &amp; Account Deletion</h2>
+  <p>You may stop using the App and delete your account at any time via <em>Settings → Account / Your Data → Delete Account</em> or via our <a href="https://albertobissaccodev.github.io/mydailymemoryprivacypolicy.github.io/delete-account/">Account Deletion page</a>. Upon account deletion, your cloud data — including Firestore documents and sub-collections, encrypted photo and voice note blobs in Supabase Storage, feedback attachments and rate-limit records in Supabase, and your Firebase Authentication record — is permanently deleted, and feedback messages in Firestore are anonymized (UID and email set to <code>null</code>). Local memories, cached keys, widget data, and logs are cleared from your device. This action is irreversible.</p>
+  <p>We reserve the right to suspend or terminate accounts that materially violate these Terms or abuse our infrastructure.</p>
 
-  <h2>11. Disclaimer of Warranties</h2>
+  <h2>12. Disclaimer of Warranties</h2>
   <div class="highlight">
-    <p>The App is provided <strong>"as is"</strong> and <strong>"as available"</strong> without warranties of any kind, either express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, or non-infringement.</p>
-    <p>We do not warrant that the App will be uninterrupted, error-free, or free of viruses or other harmful components.</p>
-    <p><strong>We strongly recommend keeping local backups of your important memories.</strong> We are not responsible for data loss caused by device failure, software bugs, or any other reason.</p>
+    <p>To the maximum extent permitted by applicable law, the App is provided <strong>"as is"</strong> and <strong>"as available"</strong>, without warranties of uninterrupted or error-free operation. <strong>We strongly recommend periodically exporting your data (GDPR Export) and keeping local backups of your important memories.</strong></p>
+    <p>Nothing in this section excludes statutory conformity warranties or mandatory consumer rights that cannot be excluded under applicable law.</p>
   </div>
 
-  <h2>12. Limitation of Liability</h2>
-  <p>To the maximum extent permitted by applicable law, we shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to loss of data, loss of profits, or loss of goodwill, arising out of or in connection with your use of the App.</p>
-  <p>Our total liability to you for any claims arising from these Terms or your use of the App shall not exceed the amount you paid us in the twelve months preceding the claim.</p>
+  <h2>13. Limitation of Liability</h2>
+  <p>To the maximum extent permitted by applicable law, we are not liable for indirect, incidental, special, or consequential damages, or for data loss caused by device failure, forgotten E2E passphrases, third-party network outages, or circumstances beyond our reasonable control.</p>
+  <p><strong>Mandatory Consumer &amp; Legal Carve-Out:</strong> Nothing in these Terms excludes or limits our liability for <strong>willful misconduct (<em>dolo</em>)</strong>, <strong>gross negligence (<em>colpa grave</em>)</strong>, death or personal injury caused by negligence, fraud, or any other liability that cannot be excluded or limited under Italian law (including Art. 1229 of the Italian Civil Code), the Italian Consumer Code (Legislative Decree 206/2005), or mandatory EU consumer protection laws.</p>
 
-  <h2>13. Governing Law</h2>
-  <p>These Terms are governed by and construed in accordance with the laws of Italy, without regard to its conflict of law provisions. Any disputes arising from these Terms shall be subject to the exclusive jurisdiction of the courts of Italy.</p>
-  <p>For users in the European Union, mandatory consumer protection laws of your country of residence may also apply.</p>
+  <h2>14. Third-Party App Stores (Apple App Store &amp; Google Play)</h2>
+  <p>These Terms are an agreement solely between you and <strong>Alberto Bissacco</strong>, not with Apple Inc. or Google LLC. Neither Apple nor Google is responsible for the App, its content, maintenance, support services, warranties, or addressing any claims relating to the App. Your download and use of the App must also comply with the applicable usage rules of the Google Play Terms of Service or Apple Media Services Terms and Conditions.</p>
 
-  <h2>14. Contact</h2>
-  <p>For any questions regarding these Terms, please contact us:</p>
-  <p><strong>Email:</strong> alberto.bissacco.dev@gmail.com</p>
-  <p>You can also reach us through the feedback feature within the App.</p>
+  <h2>15. Governing Law &amp; Jurisdiction</h2>
+  <p>These Terms are governed by and construed in accordance with the laws of <strong>Italy</strong>, without regard to conflict-of-law principles.</p>
+  <p><strong>Consumer Protection:</strong> If you are a consumer residing in Italy or elsewhere in the European Union / EEA, nothing in these Terms deprives you of the protection afforded by mandatory provisions of the law of your country of residence, and any dispute may be brought before the <strong>mandatory competent court of your place of residence or domicile</strong> (Art. 66-bis Italian Consumer Code; Art. 18 Regulation (EU) No 1215/2012). For non-consumer disputes, the courts of Italy shall have exclusive jurisdiction.</p>
+
+  <h2>16. Severability &amp; Entire Agreement</h2>
+  <p>If any provision of these Terms is found to be invalid or unenforceable under applicable law, the remaining provisions shall remain in full force and effect. These Terms together with our Privacy Policy constitute the entire agreement between you and us regarding the App.</p>
+
+  <h2>17. Contact</h2>
+  <p>For any questions regarding these Terms, please contact:</p>
+  <p><strong>Alberto Bissacco</strong> — Email: <a href="mailto:alberto.bissacco.dev@gmail.com">alberto.bissacco.dev@gmail.com</a></p>
+  <p>You can also reach us via the in-app Feedback feature.</p>
 
 </div>
 
 <!-- ══════════════════════════ ITALIANO ══════════════════════════ -->
 <div class="content lang-it">
 
-  <p><strong>Ultimo aggiornamento:</strong> 5 aprile 2026</p>
+  <p><strong>Ultimo aggiornamento:</strong> 25 dicembre 2026</p>
 
-  <h2>1. Accettazione dei Termini</h2>
-  <p>Scaricando, installando o utilizzando MyDailyMemory ("l'App"), accetti di essere vincolato dai presenti Termini di Servizio ("Termini"). Se non accetti questi Termini, non utilizzare l'App.</p>
-  <p>I presenti Termini si applicano a tutti gli utenti dell'App, compresi gli utenti anonimi (ospiti) e i titolari di account registrati.</p>
+  <h2>1. Accettazione dei Termini e Fornitore del Servizio</h2>
+  <p>MyDailyMemory ("l'App") &egrave; fornita da <strong>Alberto Bissacco</strong>, sviluppatore software indipendente con sede in Italia ("noi", "nostro"; contatto: <a href="mailto:alberto.bissacco.dev@gmail.com">alberto.bissacco.dev@gmail.com</a>).</p>
+  <p>Scaricando, installando o utilizzando l'App, accetti di essere vincolato dai presenti Termini di Servizio ("Termini"). Se non accetti questi Termini, non utilizzare l'App. I presenti Termini si applicano a tutti gli utenti, inclusi gli utenti ospiti (anonimi) e i titolari di account registrati.</p>
 
   <h2>2. Descrizione del Servizio</h2>
-  <p>MyDailyMemory è un'app diario personale che ti permette di catturare, conservare e rivivere una foto al giorno con note testuali opzionali, tag di umore e altri metadati. L'App offre sia una modalità solo locale (ospite) sia una modalità di backup cloud per gli utenti registrati.</p>
+  <p>MyDailyMemory &egrave; un'app di diario visivo personale che consente di salvare e rivivere ricordi quotidiani con foto (incluse pi&ugrave; foto al giorno con Premium), note testuali, tag di umore, etichette personalizzate, brevi note vocali, dettatura vocale strettamente sul dispositivo, album personalizzati, lista To-Do personale, Capsule del Tempo sigillate, video recap locali, esportazione di Polaroid/Cartoline, compagni virtuali e minigiochi fotografici.</p>
+  <p>L'App funziona in modalit&agrave; offline-first sul tuo dispositivo e supporta sincronizzazione cloud opzionale e backup cifrato end-to-end (E2E) a conoscenza zero tramite Google Firebase e Supabase.</p>
 
   <h2>3. Requisiti di Et&agrave;</h2>
-  <p>Devi avere almeno <strong>13 anni</strong> per utilizzare questa App (o <strong>16 anni</strong> nei Paesi UE dove l'et&agrave; del consenso digitale &egrave; 16, come previsto dall'Art. 8 GDPR). Utilizzando l'App, dichiari di soddisfare il requisito di et&agrave; applicabile. Se hai meno di 18 anni, dichiari di avere il consenso del tuo genitore o tutore.</p>
-  <p>L'App non &egrave; rivolta a minori al di sotto dell'et&agrave; minima applicabile. Non raccogliamo consapevolmente dati personali di minori che non soddisfano il requisito di et&agrave;.</p>
+  <p>Per utilizzare MyDailyMemory devi rispettare il requisito minimo di et&agrave; previsto nel tuo Paese:</p>
+  <ul>
+    <li><strong>Unione Europea / SEE:</strong> almeno <strong>16 anni</strong>, oppure l'et&agrave; minima del consenso digitale prevista dalla legge nazionale applicabile se inferiore (in <strong>Italia almeno 14 anni</strong> ai sensi dell'Art. 2-quinquies del D.Lgs. 196/2003), e mai al di sotto dei 13 anni.</li>
+    <li><strong>Fuori dall'UE / SEE:</strong> almeno <strong>13 anni</strong> (in conformit&agrave; al COPPA e normative equivalenti).</li>
+  </ul>
+  <p>Se sei minorenne secondo la legge del tuo Paese (es. sotto i 18 anni), dichiari di avere l'autorizzazione di un genitore o tutore legale.</p>
 
-  <h2>4. Account Utente</h2>
-  <p>Puoi utilizzare l'App come ospite senza creare un account. I dati degli ospiti vengono sincronizzati su Firebase sotto un identificatore anonimo. Puoi opzionalmente impostare una password di backup per crittografare i tuoi dati. I dati degli ospiti non possono essere recuperati su un dispositivo diverso senza un account.</p>
-  <p>Per utilizzare le funzioni complete di backup cloud, devi creare un account tramite Google Sign-In o email/password. Sei responsabile della riservatezza delle credenziali del tuo account.</p>
-  <p>Sei responsabile di tutte le attività che si svolgono sotto il tuo account.</p>
+  <h2>4. Account Utente e Modalit&agrave; Ospite</h2>
+  <p>Puoi utilizzare l'App in <strong>modalit&agrave; ospite</strong> senza registrare un'email o un account Google. Completato l'onboarding, viene creata una sessione anonima Firebase con un identificativo casuale per sincronizzare i metadati testuali e i progressi; puoi impostare opzionalmente una password di backup E2E anche in modalit&agrave; ospite. I dati della sessione ospite non possono essere recuperati su un altro dispositivo a meno che tu non colleghi successivamente un account email/password o Google.</p>
+  <p>Per il recupero completo multi-dispositivo puoi registrare un account tramite email/password o Google Sign-In. Sei responsabile della custodia riservata delle credenziali del tuo account e della tua password di backup E2E, nonch&eacute; delle attivit&agrave; svolte tramite il tuo account.</p>
 
   <h2>5. Contenuti Utente</h2>
-  <p>Mantieni la piena proprietà di tutti i contenuti che crei nell'App, incluse foto, note e ricordi ("Contenuti Utente").</p>
-  <p>Abilitando il backup cloud, ci concedi una licenza limitata, non esclusiva e gratuita per archiviare e trasmettere i tuoi Contenuti Utente al solo scopo di fornirti il servizio di backup. Non utilizziamo i tuoi contenuti per nessun altro scopo.</p>
-  <p>Dichiari che i tuoi Contenuti Utente non violano alcuna legge applicabile o diritto di terzi.</p>
+  <p>Mantieni il 100% della propriet&agrave; di tutti i contenuti che crei, acquisisci, registri o importi nell'App, incluse foto, note vocali, note testuali, album, liste to-do e Capsule del Tempo ("Contenuti Utente").</p>
+  <p>Utilizzando la sincronizzazione o il backup cloud, ci concedi una licenza limitata, non esclusiva, gratuita e revocabile per archiviare, elaborare e trasmettere i tuoi Contenuti Utente esclusivamente nella misura necessaria a fornirti tali funzionalit&agrave;. Non utilizziamo mai i tuoi Contenuti Utente per pubblicit&agrave;, addestramento AI o altri scopi.</p>
+  <p>Dichiari che i tuoi Contenuti Utente non violano leggi applicabili n&eacute; diritti di terzi (inclusi diritto d'autore e privacy altrui).</p>
 
-  <h2>6. Uso Accettabile</h2>
-  <p>Accetti di non utilizzare l'App per:</p>
+  <h2>6. Licenza dell'App, Propriet&agrave; Intellettuale e Software Open Source</h2>
+  <p>Ti concediamo una licenza personale, limitata, non esclusiva, non trasferibile e revocabile per installare e utilizzare l'App su dispositivi compatibili per uso personale e non commerciale nel rispetto dei presenti Termini.</p>
+  <p>Tutti i diritti sul codice sorgente, design, temi, cornici, shader, illustrazioni dei compagni, suoni e segni distintivi dell'App spettano ad Alberto Bissacco o ai rispettivi licenzianti. L'App utilizza componenti open source (tra cui Flutter/Dart, Twemoji su licenza CC-BY 4.0, Google Fonts su licenza SIL OFL e librerie FFmpeg su licenza LGPL-3.0); le relative attribuzioni e licenze complete sono consultabili nell'App in <em>Impostazioni → Licenze Open Source</em>.</p>
+
+  <h2>7. Uso Accettabile</h2>
+  <p>Accetti di non:</p>
   <ul>
-    <li>Caricare contenuti illegali, dannosi o che violino diritti di terzi</li>
-    <li>Tentare di decompilare, fare reverse engineering o manomettere l'App</li>
-    <li>Utilizzare l'App in modo da danneggiare, disabilitare o compromettere i nostri servizi</li>
-    <li>Condividere le credenziali del tuo account con altri</li>
-    <li>Eludere le misure di sicurezza dell'App</li>
+    <li>Archiviare o trasmettere contenuti illeciti, lesivi o in violazione di diritti di terzi</li>
+    <li>Decompilare, disassemblare, fare reverse engineering o manomettere l'App (fatti salvi i casi espressamente consentiti da norme inderogabili di legge o dai diritti previsti dalla licenza LGPL-3.0)</li>
+    <li>Abusare, sovraccaricare o interferire con la nostra infrastruttura backend (Firebase, Supabase o endpoint feedback)</li>
+    <li>Condividere le credenziali del tuo account o tentare di aggirare l'autenticazione, le policy Row-Level Security o i limiti anti-abuso</li>
   </ul>
 
-  <h2>7. Acquisti In-App e Funzionalità Premium</h2>
-  <p>L'App offre funzionalità premium opzionali disponibili tramite acquisti in-app ("Premium"). Gli abbonamenti Premium vengono elaborati tramite Apple App Store o Google Play Store.</p>
-  <p>Tutti gli acquisti sono definitivi e non rimborsabili, salvo quanto richiesto dalla legge applicabile o dalle politiche del rispettivo store. I rinnovi degli abbonamenti possono essere gestiti tramite le impostazioni del tuo account App Store o Google Play.</p>
-  <p>La valuta virtuale ("monete") guadagnata o acquistata nell'App non ha valore monetario reale e non può essere convertita in denaro.</p>
+  <h2>8. Accesso Gratuito, Funzionalit&agrave; Premium e Valuta Virtuale</h2>
+  <p>La versione attuale di MyDailyMemory &egrave; completamente <strong>gratuita</strong>, <strong>senza pubblicit&agrave;</strong>, <strong>senza acquisti in-app con denaro reale</strong> e <strong>senza abbonamenti a pagamento</strong>.</p>
+  <p>Le funzionalit&agrave; avanzate opzionali ("Premium", tra cui pi&ugrave; foto al giorno, backup cloud cifrato E2E di foto e note vocali e stili recap aggiuntivi) si sbloccano gratuitamente in modo permanente tramite traguardi di utilizzo nell'App o codici promozionali validi.</p>
+  <p>Le monete virtuali guadagnate nell'App <strong>non hanno valore monetario reale</strong>, non possono essere acquistate n&eacute; convertite in denaro reale e non sono trasferibili.</p>
 
-  <h2>8. Privacy</h2>
-  <p>Il tuo utilizzo dell'App è regolato anche dalla nostra <a href="privacy-policy.html" style="color: var(--accent);">Informativa sulla Privacy</a>, incorporata nei presenti Termini per riferimento. Ti invitiamo a leggerla attentamente.</p>
-  <p>Se abiliti il backup cloud, i tuoi dati personali (foto, note, metadati) vengono trasmessi e conservati tramite i servizi Firebase (Google LLC). Se imposti una password di backup, i tuoi dati sono cifrati end-to-end e non possono essere accessibili da noi.</p>
+  <h2>9. Privacy e Crittografia End-to-End</h2>
+  <p>L'utilizzo dell'App &egrave; regolato anche dalla nostra <a href="https://albertobissaccodev.github.io/mydailymemoryprivacypolicy.github.io/privacy-policy/">Informativa sulla Privacy</a>, che descrive il trattamento dei dati tramite Google Firebase (Firestore ospitato in UE <code>eur3</code>), Supabase (ospitato in UE <code>eu-west-1</code>) e Resend (per l'invio email dei feedback).</p>
+  <p>Il backup cloud di foto, note vocali e Capsule del Tempo richiede l'attivazione della crittografia E2E tramite una password di backup personale. Trattandosi di crittografia a conoscenza zero, <strong>se perdi o dimentichi la password di backup, n&eacute; noi n&eacute; i nostri fornitori possiamo recuperare i dati cifrati sul cloud</strong>.</p>
 
-  <h2>9. Disponibilità e Modifiche</h2>
-  <p>Ci riserviamo il diritto di modificare, sospendere o interrompere l'App o qualsiasi funzionalità in qualsiasi momento, con o senza preavviso. Non siamo responsabili per tali modifiche, sospensioni o interruzioni.</p>
-  <p>Potremmo aggiornare i presenti Termini di tanto in tanto. L'uso continuato dell'App dopo le modifiche costituisce accettazione dei Termini aggiornati. Informeremo gli utenti di modifiche sostanziali tramite l'App.</p>
+  <h2>10. Disponibilit&agrave; del Servizio e Modifiche ai Termini</h2>
+  <p>Ci impegniamo a mantenere l'App affidabile, ma potremmo aggiornare, modificare o sospendere singole funzionalit&agrave; nel tempo. In caso di dismissione definitiva dei servizi di sincronizzazione cloud, forniremo un congruo preavviso in-app per consentirti di esportare i tuoi dati.</p>
+  <p>Potremmo aggiornare periodicamente i presenti Termini. Per modifiche sostanziali che incidano in modo sfavorevole sui tuoi diritti, ti informeremo in-app con ragionevole preavviso (almeno 15 giorni prima dell'entrata in vigore), offrendoti la possibilit&agrave; di esportare i tuoi dati ed eliminare l'account qualora non intendessi accettarle. L'uso dell'App dopo la data di efficacia costituisce accettazione dei Termini aggiornati.</p>
 
-  <h2>10. Cessazione</h2>
-  <p>Puoi smettere di utilizzare l'App ed eliminare il tuo account in qualsiasi momento. Al momento dell'eliminazione dell'account, tutti i tuoi dati cloud — inclusi i documenti Firestore, le foto in Firebase Storage e il tuo record Firebase Authentication — vengono <strong>rimossi permanentemente e immediatamente</strong> dai nostri server. I messaggi di feedback vengono anonimizzati (ID utente e email rimossi). Questa azione &egrave; irreversibile.</p>
-  <p>Ci riserviamo il diritto di sospendere o terminare gli account che violano i presenti Termini.</p>
+  <h2>11. Cessazione ed Eliminazione dell'Account</h2>
+  <p>Puoi smettere di utilizzare l'App ed eliminare il tuo account in qualsiasi momento tramite <em>Impostazioni → Account / I tuoi dati → Elimina account</em> oppure seguendo la pagina <a href="https://albertobissaccodev.github.io/mydailymemoryprivacypolicy.github.io/delete-account/">Eliminazione Account</a>. Al momento dell'eliminazione dell'account, i tuoi dati cloud — inclusi documenti e sottocollezioni Firestore, blob cifrati di foto e note vocali su Supabase Storage, allegati feedback e record anti-abuso su Supabase, nonch&eacute; il record Firebase Authentication — vengono rimossi permanentemente, mentre i testi dei feedback su Firestore vengono anonimizzati (UID ed email impostati a <code>null</code>). Ricordi locali, chiavi in cache, dati widget e log vengono cancellati dal dispositivo. Questa azione &egrave; irreversibile.</p>
+  <p>Ci riserviamo il diritto di sospendere o terminare gli account che violino gravemente i presenti Termini o abusino dell'infrastruttura.</p>
 
-  <h2>11. Esclusione di Garanzie</h2>
+  <h2>12. Esclusione di Garanzie</h2>
   <div class="highlight">
-    <p>L'App viene fornita <strong>"così com'è"</strong> e <strong>"come disponibile"</strong> senza garanzie di alcun tipo, espresse o implicite.</p>
-    <p>Non garantiamo che l'App sarà ininterrotta, priva di errori o esente da virus o altri componenti dannosi.</p>
-    <p><strong>Ti consigliamo vivamente di conservare backup locali dei tuoi ricordi importanti.</strong> Non siamo responsabili per la perdita di dati causata da guasti al dispositivo, bug software o qualsiasi altro motivo.</p>
+    <p>Nella misura massima consentita dalla legge applicabile, l'App &egrave; fornita <strong>"cos&igrave; com'&egrave;"</strong> e <strong>"come disponibile"</strong>, senza garanzia di funzionamento ininterrotto o privo di errori. <strong>Ti consigliamo vivamente di esportare periodicamente i tuoi dati (Export GDPR) e conservare copie locali dei ricordi pi&ugrave; importanti.</strong></p>
+    <p>Nulla nella presente sezione esclude le garanzie legali di conformit&agrave; o i diritti inderogabili riconosciuti ai consumatori dalla legge applicabile.</p>
   </div>
 
-  <h2>12. Limitazione di Responsabilità</h2>
-  <p>Nella misura massima consentita dalla legge applicabile, non saremo responsabili per danni indiretti, incidentali, speciali, consequenziali o punitivi, inclusi, a titolo esemplificativo, la perdita di dati, la perdita di profitti o la perdita di avviamento.</p>
-  <p>La nostra responsabilità totale nei tuoi confronti per qualsiasi reclamo derivante dai presenti Termini non supererà l'importo che ci hai pagato nei dodici mesi precedenti al reclamo.</p>
+  <h2>13. Limitazione di Responsabilit&agrave;</h2>
+  <p>Nella misura massima consentita dalla legge applicabile, non siamo responsabili per danni indiretti, incidentali o consequenziali, n&eacute; per perdita di dati derivante da guasti del dispositivo, smarrimento della password E2E, interruzioni di rete di terzi o eventi fuori dal nostro ragionevole controllo.</p>
+  <p><strong>Clausola di Salvaguardia Inderogabile:</strong> Nulla nei presenti Termini esclude o limita la nostra responsabilit&agrave; in caso di <strong>dolo</strong> o <strong>colpa grave</strong>, morte o lesioni personali, frode o qualsiasi altra responsabilit&agrave; che non possa essere esclusa o limitata ai sensi della legge italiana (incluso l'Art. 1229 del Codice Civile), del Codice del Consumo (D.Lgs. 206/2005) o delle norme inderogabili dell'Unione Europea a tutela dei consumatori.</p>
 
-  <h2>13. Legge Applicabile</h2>
-  <p>I presenti Termini sono regolati e interpretati in conformità con le leggi italiane. Qualsiasi controversia derivante dai presenti Termini sarà soggetta alla giurisdizione esclusiva dei tribunali italiani.</p>
-  <p>Per gli utenti nell'Unione Europea, possono applicarsi anche le leggi obbligatorie a tutela dei consumatori del paese di residenza.</p>
+  <h2>14. Store di Terze Parti (Apple App Store e Google Play)</h2>
+  <p>I presenti Termini costituiscono un accordo esclusivamente tra te e <strong>Alberto Bissacco</strong>, non con Apple Inc. o Google LLC. N&eacute; Apple n&eacute; Google sono responsabili per l'App, i suoi contenuti, la manutenzione, il supporto, le garanzie o eventuali reclami relativi all'App. Il download e l'utilizzo dell'App restano inoltre soggetti alle condizioni d'uso di Google Play o di Apple Media Services.</p>
 
-  <h2>14. Contatti</h2>
+  <h2>15. Legge Applicabile e Foro Competente</h2>
+  <p>I presenti Termini sono regolati e interpretati in conformit&agrave; con la legge <strong>italiana</strong>, senza riguardo alle norme sul conflitto di leggi.</p>
+  <p><strong>Tutela del Consumatore:</strong> Se sei un consumatore residente in Italia o in un altro Paese dell'Unione Europea / SEE, resta in ogni caso salva l'applicazione delle norme inderogabili a tutela dei consumatori del tuo Paese di residenza e la <strong>competenza territoriale inderogabile del giudice del luogo di residenza o domicilio del consumatore</strong> (Art. 66-bis del Codice del Consumo; Art. 18 del Regolamento UE n. 1215/2012). Per controversie non qualificabili come rapporti di consumo, &egrave; competente in via esclusiva l'autorit&agrave; giudiziaria italiana.</p>
+
+  <h2>16. Nullit&agrave; Parziale e Intero Accordo</h2>
+  <p>Qualora una clausola dei presenti Termini risulti invalida o inapplicabile ai sensi della legge vigente, le restanti disposizioni resteranno pienamente valide ed efficaci. I presenti Termini, unitamente all'Informativa sulla Privacy, costituiscono l'intero accordo tra le parti in merito all'App.</p>
+
+  <h2>17. Contatti</h2>
   <p>Per qualsiasi domanda relativa ai presenti Termini, contattaci:</p>
-  <p><strong>Email:</strong> alberto.bissacco.dev@gmail.com</p>
-  <p>Puoi anche contattarci tramite la funzione di feedback nell'App.</p>
+  <p><strong>Alberto Bissacco</strong> — Email: <a href="mailto:alberto.bissacco.dev@gmail.com">alberto.bissacco.dev@gmail.com</a></p>
+  <p>Puoi anche contattarci tramite la funzione Feedback all'interno dell'App.</p>
 
 </div>
 
 <div class="footer">
-  <p>&copy; 2026 MyDailyMemory. All rights reserved.</p>
+  <p>&copy; 2026 Alberto Bissacco &mdash; MyDailyMemory. All rights reserved.</p>
 </div>
 
 <script>
@@ -260,10 +290,10 @@
     });
     document.getElementById('btn-en').classList.toggle('active', lang === 'en');
     document.getElementById('btn-it').classList.toggle('active', lang === 'it');
+    document.documentElement.lang = lang;
   }
 
-  // Auto-detect language
-  const userLang = navigator.language || 'en';
+  const userLang = (navigator.language || 'en').toLowerCase();
   if (userLang.startsWith('it')) setLang('it');
 </script>
 </body>

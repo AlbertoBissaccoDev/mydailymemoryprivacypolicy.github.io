@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyDailyMemory - Account &amp; Data Deletion</title>
+  <style>
+    :root {
+      --bg: #FDFBF7;
+      --text: #3E2723;
+      --accent: #F5A076;
+      --accent-dark: #D97757;
+      --card: #FFFFFF;
+      --muted: #8D6E63;
+      --border: #E0D5CC;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--accent), #E8967A);
+      color: white;
+      padding: 48px 24px 40px;
+      text-align: center;
+    }
+    .header h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .header p { font-size: 14px; opacity: 0.92; }
+    .lang-switch {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .lang-switch button {
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.45);
+      color: white;
+      padding: 6px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+    .lang-switch button.active,
+    .lang-switch button:hover { background: rgba(255,255,255,0.4); }
+    .content {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+    h2 {
+      font-size: 20px;
+      color: var(--accent-dark);
+      margin-top: 32px;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+    }
+    p, li { font-size: 15px; color: var(--text); margin-bottom: 8px; }
+    ul, ol { padding-left: 22px; margin-bottom: 12px; }
+    li { margin-bottom: 6px; }
+    a { color: var(--accent-dark); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 16px 0;
+    }
+    .cta {
+      display: inline-block;
+      margin-top: 12px;
+      background: var(--accent-dark);
+      color: white;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+    }
+    th { background: var(--card); font-weight: 600; }
+    .footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    .lang-en, .lang-it { display: none; }
+    .lang-en.active, .lang-it.active { display: block; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>MyDailyMemory</h1>
+  <p class="lang-en active">Account &amp; Data Deletion</p>
+  <p class="lang-it">Eliminazione Account e Dati</p>
+  <div class="lang-switch">
+    <button onclick="setLang('en')" id="btn-en" class="active">English</button>
+    <button onclick="setLang('it')" id="btn-it">Italiano</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════ ENGLISH ══════════════════════════ -->
+<div class="content lang-en active">
+  <p><strong>Last updated:</strong> December 25, 2026</p>
+  <p>MyDailyMemory (developed by <strong>Alberto Bissacco</strong>) lets you permanently delete your account and all associated cloud data either immediately inside the app or via a web/email request without needing to reinstall the app.</p>
+
+  <h2>Option 1 — Instant Deletion Inside the App (Recommended)</h2>
+  <div class="card">
+    <ol>
+      <li>Open <strong>MyDailyMemory</strong> and sign in to your account.</li>
+      <li>Open <strong>Settings</strong> (gear icon) and tap <strong>Your Data / Account</strong>.</li>
+      <li>(Optional) Tap <strong>Export my data (GDPR)</strong> first if you want a local JSON copy of your memories.</li>
+      <li>Scroll down and tap <strong>Delete account</strong>, then confirm and complete re-authentication (Google Sign-In or your account password).</li>
+    </ol>
+    <p>Deletion executes immediately and cannot be undone.</p>
+  </div>
+
+  <h2>Option 2 — Request Deletion Without the App (Web / Email)</h2>
+  <div class="card">
+    <p>If you uninstalled MyDailyMemory or cannot access your device, you can request full account and data deletion by emailing the Data Controller from your registered email address (or by providing your Firebase User ID):</p>
+    <p><strong>Email:</strong> <a href="mailto:alberto.bissacco.dev@gmail.com">alberto.bissacco.dev@gmail.com</a></p>
+    <p>Please include <strong>"MyDailyMemory Account Deletion Request"</strong> in the subject line and state the email address linked to your account. After verifying ownership, we will complete the deletion promptly and always within 30 days (GDPR Art. 12(3)).</p>
+    <a class="cta" href="mailto:alberto.bissacco.dev@gmail.com?subject=MyDailyMemory%20Account%20Deletion%20Request&body=Hello%2C%0A%0APlease%20permanently%20delete%20my%20MyDailyMemory%20account%20and%20all%20associated%20cloud%20data.%0A%0ARegistered%20email%20(or%20User%20ID)%3A%20">Send Deletion Request Email</a>
+  </div>
+
+  <h2>What Data Is Deleted vs. Retained</h2>
+  <table>
+    <tr><th>Data category</th><th>Action on account deletion</th><th>Timeline</th></tr>
+    <tr><td>Firebase Authentication account (email, UID, login provider link)</td><td>Permanently deleted</td><td>Immediate (or upon email verification)</td></tr>
+    <tr><td>Cloud Firestore user data (memories, Time Capsules, albums, to-dos, custom labels/moods, birthday, pet profiles, coins, achievements, shop state, preferences, <code>users/{uid}</code>)</td><td>Permanently deleted</td><td>Immediate</td></tr>
+    <tr><td>Supabase Storage encrypted media (<code>memories</code> bucket: photos &amp; voice notes)</td><td>Permanently deleted</td><td>Immediate</td></tr>
+    <tr><td>Supabase feedback attachments (<code>feedback-attachments</code>) &amp; rate-limit ledger (<code>public.feedback_submissions</code>)</td><td>Permanently deleted</td><td>Immediate</td></tr>
+    <tr><td>Firestore feedback messages (<code>feedback</code>)</td><td>Anonymized (<code>userId</code> and <code>userEmail</code> set to <code>null</code>; message text unlinked)</td><td>Immediate</td></tr>
+    <tr><td>Redacted technical crash logs (Firebase Crashlytics / Firestore <code>diagnostic_logs</code>)</td><td>Contain zero diary content; automatically purged</td><td>Up to 90 days</td></tr>
+    <tr><td>Local device data (photos, voice notes, cached E2E key, widget preview, local logs)</td><td>Cleared automatically on in-app deletion (or when uninstalling the app)</td><td>Immediate</td></tr>
+  </table>
+
+  <p>For full details on how we handle your data, please see our <a href="https://albertobissaccodev.github.io/mydailymemoryprivacypolicy.github.io/privacy-policy/">Privacy Policy</a> and <a href="https://albertobissaccodev.github.io/mydailymemoryprivacypolicy.github.io/terms-of-service/">Terms of Service</a>.</p>
+</div>
+
+<!-- ══════════════════════════ ITALIANO ══════════════════════════ -->
+<div class="content lang-it">
+  <p><strong>Ultimo aggiornamento:</strong> 25 dicembre 2026</p>
+  <p>MyDailyMemory (sviluppata da <strong>Alberto Bissacco</strong>) ti consente di eliminare permanentemente il tuo account e tutti i dati cloud associati sia istantaneamente dall'app sia tramite richiesta email senza dover reinstallare l'app.</p>
+
+  <h2>Opzione 1 — Eliminazione Istantanea nell'App (Consigliata)</h2>
+  <div class="card">
+    <ol>
+      <li>Apri <strong>MyDailyMemory</strong> ed effettua l'accesso al tuo account.</li>
+      <li>Apri le <strong>Impostazioni</strong> e seleziona <strong>I tuoi dati / Account</strong>.</li>
+      <li>(Opzionale) Tocca prima <strong>Esporta i miei dati (GDPR)</strong> se desideri salvare una copia JSON locale dei tuoi ricordi.</li>
+      <li>Scorri in basso, tocca <strong>Elimina account</strong>, conferma e completa la ri-autenticazione (Google Sign-In o password dell'account).</li>
+    </ol>
+    <p>L'eliminazione &egrave; immediata e irreversibile.</p>
+  </div>
+
+  <h2>Opzione 2 — Richiesta senza l'App (Web / Email)</h2>
+  <div class="card">
+    <p>Se hai disinstallato MyDailyMemory o non puoi accedere al dispositivo, puoi richiedere la cancellazione completa dell'account e dei dati scrivendo al Titolare del trattamento dal tuo indirizzo email registrato (o indicando il tuo ID utente Firebase):</p>
+    <p><strong>Email:</strong> <a href="mailto:alberto.bissacco.dev@gmail.com">alberto.bissacco.dev@gmail.com</a></p>
+    <p>Inserisci nell'oggetto <strong>"Richiesta Eliminazione Account MyDailyMemory"</strong> indicando l'email associata all'account. Previa verifica della titolarit&agrave;, completeremo la cancellazione tempestivamente ed entro un massimo di 30 giorni (Art. 12(3) GDPR).</p>
+    <a class="cta" href="mailto:alberto.bissacco.dev@gmail.com?subject=Richiesta%20Eliminazione%20Account%20MyDailyMemory&body=Ciao%2C%0A%0ATi%20chiedo%20di%20eliminare%20definitivamente%20il%20mio%20account%20MyDailyMemory%20e%20tutti%20i%20dati%20cloud%20associati.%0A%0AEmail%20registrata%20(o%20ID%20utente)%3A%20">Invia Richiesta via Email</a>
+  </div>
+
+  <h2>Quali Dati vengono Eliminati vs. Conservati</h2>
+  <table>
+    <tr><th>Categoria di dati</th><th>Azione all'eliminazione account</th><th>Tempistica</th></tr>
+    <tr><td>Account Firebase Authentication (email, UID, provider di accesso)</td><td>Eliminato definitivamente</td><td>Immediata (o previa verifica email)</td></tr>
+    <tr><td>Dati Cloud Firestore (ricordi, Capsule del Tempo, album, to-do, etichette/umori, compleanno, profili compagni, monete, traguardi, negozio, preferenze, <code>users/{uid}</code>)</td><td>Eliminati definitivamente</td><td>Immediata</td></tr>
+    <tr><td>Media cifrati su Supabase Storage (bucket <code>memories</code>: foto e note vocali)</td><td>Eliminati definitivamente</td><td>Immediata</td></tr>
+    <tr><td>Allegati feedback (<code>feedback-attachments</code>) e registro anti-abuso (<code>public.feedback_submissions</code>) su Supabase</td><td>Eliminati definitivamente</td><td>Immediata</td></tr>
+    <tr><td>Messaggi feedback su Firestore (<code>feedback</code>)</td><td>Anonimizzati (<code>userId</code> e <code>userEmail</code> impostati a <code>null</code>)</td><td>Immediata</td></tr>
+    <tr><td>Log crash tecnici redatti (Firebase Crashlytics / Firestore <code>diagnostic_logs</code>)</td><td>Non contengono alcun contenuto del diario; rimossi automaticamente</td><td>Entro 90 giorni</td></tr>
+    <tr><td>Dati locali sul dispositivo (foto, note vocali, chiave E2E, anteprima widget, log locali)</td><td>Cancellati automaticamente all'eliminazione in-app (o alla disinstallazione)</td><td>Immediata</td></tr>
+  </table>
+
+  <p>Per tutti i dettagli consulta la nostra <a href="https://albertobissaccodev.github.io/mydailymemoryprivacypolicy.github.io/privacy-policy/">Informativa sulla Privacy</a> e i <a href="https://albertobissaccodev.github.io/mydailymemoryprivacypolicy.github.io/terms-of-service/">Termini di Servizio</a>.</p>
+</div>
+
+<div class="footer">
+  <p>&copy; 2026 Alberto Bissacco &mdash; MyDailyMemory. All rights reserved.</p>
+</div>
+
+<script>
+  function setLang(lang) {
+    document.querySelectorAll('.lang-en, .lang-it').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.lang-en').forEach(el => {
+      if (lang === 'en') el.classList.add('active');
+    });
+    document.querySelectorAll('.lang-it').forEach(el => {
+      if (lang === 'it') el.classList.add('active');
+    });
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-it').classList.toggle('active', lang === 'it');
+    document.documentElement.lang = lang;
+  }
+
+  const userLang = (navigator.language || 'en').toLowerCase();
+  if (userLang.startsWith('it')) setLang('it');
+</script>
+</body>
+</html>
