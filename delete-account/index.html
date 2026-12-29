@@ -120,18 +120,18 @@
 
 <!-- ══════════════════════════ ENGLISH ══════════════════════════ -->
 <div class="content lang-en active">
-  <p><strong>Last updated:</strong> December 25, 2026</p>
-  <p>MyDailyMemory (developed by <strong>Alberto Bissacco</strong>) lets you permanently delete your account and all associated cloud data either immediately inside the app or via a web/email request without needing to reinstall the app.</p>
+  <p><strong>Last updated:</strong> December 29, 2026</p>
+  <p>MyDailyMemory (developed by <strong>Alberto Bissacco</strong>) lets both registered and Guest users permanently delete their account and all associated cloud data either immediately inside the app or via a web/email request without needing to reinstall the app.</p>
 
   <h2>Option 1 — Instant Deletion Inside the App (Recommended)</h2>
   <div class="card">
     <ol>
-      <li>Open <strong>MyDailyMemory</strong> and sign in to your account.</li>
+      <li>Open <strong>MyDailyMemory</strong> (signed in to your account or in your active Guest session).</li>
       <li>Open <strong>Settings</strong> (gear icon) and tap <strong>Your Data / Account</strong>.</li>
-      <li>(Optional) Tap <strong>Export my data (GDPR)</strong> first if you want a local JSON copy of your memories.</li>
-      <li>Scroll down and tap <strong>Delete account</strong>, then confirm and complete re-authentication (Google Sign-In or your account password).</li>
+      <li>(Optional) Tap <strong>Export my data (GDPR)</strong> first if you want a local JSON copy or Complete Offline ZIP Archive of your memories.</li>
+      <li>Scroll down and tap <strong>Delete account</strong>, then confirm (registered accounts complete re-authentication via Google Sign-In or account password; Guest accounts delete directly).</li>
     </ol>
-    <p>Deletion executes immediately and cannot be undone.</p>
+    <p>Deletion executes immediately and cannot be undone. No new anonymous session is created afterward unless you re-accept onboarding.</p>
   </div>
 
   <h2>Option 2 — Request Deletion Without the App (Web / Email)</h2>
@@ -151,7 +151,7 @@
     <tr><td>Supabase feedback attachments (<code>feedback-attachments</code>) &amp; rate-limit ledger (<code>public.feedback_submissions</code>)</td><td>Permanently deleted</td><td>Immediate</td></tr>
     <tr><td>Firestore feedback messages (<code>feedback</code>)</td><td>Anonymized (<code>userId</code> and <code>userEmail</code> set to <code>null</code>; message text unlinked)</td><td>Immediate</td></tr>
     <tr><td>Redacted technical crash logs (Firebase Crashlytics / Firestore <code>diagnostic_logs</code>)</td><td>Contain zero diary content; automatically purged</td><td>Up to 90 days</td></tr>
-    <tr><td>Local device data (photos, voice notes, cached E2E key, widget preview, local logs)</td><td>Cleared automatically on in-app deletion (or when uninstalling the app)</td><td>Immediate</td></tr>
+    <tr><td>Local device data (photos, voice notes, cached E2E key, widget preview, temporary exports/Recovery Kit PDFs, local logs)</td><td>Cleared automatically on in-app deletion (or when uninstalling the app)</td><td>Immediate</td></tr>
   </table>
 
   <p>For full details on how we handle your data, please see our <a href="https://albertobissaccodev.github.io/mydailymemoryprivacypolicy.github.io/privacy-policy/">Privacy Policy</a> and <a href="https://albertobissaccodev.github.io/mydailymemoryprivacypolicy.github.io/terms-of-service/">Terms of Service</a>.</p>
@@ -159,18 +159,18 @@
 
 <!-- ══════════════════════════ ITALIANO ══════════════════════════ -->
 <div class="content lang-it">
-  <p><strong>Ultimo aggiornamento:</strong> 25 dicembre 2026</p>
-  <p>MyDailyMemory (sviluppata da <strong>Alberto Bissacco</strong>) ti consente di eliminare permanentemente il tuo account e tutti i dati cloud associati sia istantaneamente dall'app sia tramite richiesta email senza dover reinstallare l'app.</p>
+  <p><strong>Ultimo aggiornamento:</strong> 29 dicembre 2026</p>
+  <p>MyDailyMemory (sviluppata da <strong>Alberto Bissacco</strong>) consente sia agli utenti registrati sia agli utenti Ospiti di eliminare permanentemente il proprio account e tutti i dati cloud associati sia istantaneamente dall'app sia tramite richiesta email senza dover reinstallare l'app.</p>
 
   <h2>Opzione 1 — Eliminazione Istantanea nell'App (Consigliata)</h2>
   <div class="card">
     <ol>
-      <li>Apri <strong>MyDailyMemory</strong> ed effettua l'accesso al tuo account.</li>
+      <li>Apri <strong>MyDailyMemory</strong> (con il tuo account connesso o nella sessione Ospite attiva).</li>
       <li>Apri le <strong>Impostazioni</strong> e seleziona <strong>I tuoi dati / Account</strong>.</li>
-      <li>(Opzionale) Tocca prima <strong>Esporta i miei dati (GDPR)</strong> se desideri salvare una copia JSON locale dei tuoi ricordi.</li>
-      <li>Scorri in basso, tocca <strong>Elimina account</strong>, conferma e completa la ri-autenticazione (Google Sign-In o password dell'account).</li>
+      <li>(Opzionale) Tocca prima <strong>Esporta i miei dati (GDPR)</strong> se desideri salvare una copia JSON locale o un Archivio Offline Completo (.zip) dei tuoi ricordi.</li>
+      <li>Scorri in basso, tocca <strong>Elimina account</strong> e conferma (gli account registrati completano la ri-autenticazione con Google Sign-In o password; gli Ospiti eliminano direttamente).</li>
     </ol>
-    <p>L'eliminazione &egrave; immediata e irreversibile.</p>
+    <p>L'eliminazione &egrave; immediata e irreversibile. Nessuna nuova sessione anonima viene creata finch&eacute; non riaccetti l'onboarding.</p>
   </div>
 
   <h2>Opzione 2 — Richiesta senza l'App (Web / Email)</h2>
@@ -190,7 +190,7 @@
     <tr><td>Allegati feedback (<code>feedback-attachments</code>) e registro anti-abuso (<code>public.feedback_submissions</code>) su Supabase</td><td>Eliminati definitivamente</td><td>Immediata</td></tr>
     <tr><td>Messaggi feedback su Firestore (<code>feedback</code>)</td><td>Anonimizzati (<code>userId</code> e <code>userEmail</code> impostati a <code>null</code>)</td><td>Immediata</td></tr>
     <tr><td>Log crash tecnici redatti (Firebase Crashlytics / Firestore <code>diagnostic_logs</code>)</td><td>Non contengono alcun contenuto del diario; rimossi automaticamente</td><td>Entro 90 giorni</td></tr>
-    <tr><td>Dati locali sul dispositivo (foto, note vocali, chiave E2E, anteprima widget, log locali)</td><td>Cancellati automaticamente all'eliminazione in-app (o alla disinstallazione)</td><td>Immediata</td></tr>
+    <tr><td>Dati locali sul dispositivo (foto, note vocali, chiave E2E, anteprima widget, export/Recovery Kit PDF temporanei, log locali)</td><td>Cancellati automaticamente all'eliminazione in-app (o alla disinstallazione)</td><td>Immediata</td></tr>
   </table>
 
   <p>Per tutti i dettagli consulta la nostra <a href="https://albertobissaccodev.github.io/mydailymemoryprivacypolicy.github.io/privacy-policy/">Informativa sulla Privacy</a> e i <a href="https://albertobissaccodev.github.io/mydailymemoryprivacypolicy.github.io/terms-of-service/">Termini di Servizio</a>.</p>
